@@ -16,15 +16,16 @@
 <style>
   :root {
     --bg: #070709;
-    --surface: #0e0e12;
-    --surface-2: #14141a;
+    --surface: rgba(14, 14, 18, 0.84);
+    --surface-solid: #0e0e12;
+    --surface-2: rgba(24, 24, 31, 0.9);
     --ink: #f5f5f7;
-    --mute: #8e8e9a;
+    --mute: #9898a6;
     --acc: #ff4d1c;
     --acc-soft: rgba(255, 77, 28, 0.14);
     --green: #34d399;
-    --line: #1f1f27;
-    --line-strong: #2d2d38;
+    --line: rgba(255, 255, 255, 0.09);
+    --line-strong: rgba(255, 255, 255, 0.16);
     --display: "Bebas Neue", system-ui, sans-serif;
     --sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
     --mono: "JetBrains Mono", ui-monospace, monospace;
@@ -37,11 +38,6 @@
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
     background: var(--bg);
-    background-image:
-      radial-gradient(ellipse 65% 40% at 50% -10%, rgba(255, 77, 28, 0.12), transparent 65%),
-      linear-gradient(to bottom, rgba(255,255,255,0.015) 1px, transparent 1px),
-      linear-gradient(to right, rgba(255,255,255,0.015) 1px, transparent 1px);
-    background-size: 100% 100%, 48px 48px, 48px 48px;
     color: var(--ink);
     font-family: var(--sans);
     font-size: 1rem;
@@ -52,6 +48,33 @@
 
   a { color: inherit; }
 
+  /* Scroll-Zoom Background (Agriculture, Data & Solar) */
+  .bg-stage {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .bg-stage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform-origin: center center;
+    transform: scale(1);
+    will-change: transform;
+    filter: saturate(1.05) contrast(1.04);
+  }
+  .bg-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 75% 55% at 50% 15%, rgba(7, 7, 9, 0.56), rgba(7, 7, 9, 0.88)),
+      linear-gradient(to bottom, rgba(7, 7, 9, 0.58) 0%, rgba(7, 7, 9, 0.84) 45%, rgba(7, 7, 9, 0.93) 100%);
+  }
+
   .container {
     width: 100%;
     max-width: 76rem;
@@ -59,7 +82,7 @@
     padding: 0 clamp(1.25rem, 3.5vw, 2.5rem);
   }
 
-  /* Floating Pill Navigation (Reel + Wall of Portfolios) */
+  /* Floating Pill Navigation */
   .nav-wrap {
     position: sticky;
     top: 1rem;
@@ -74,13 +97,13 @@
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    background: rgba(14, 14, 18, 0.86);
+    background: rgba(12, 12, 16, 0.82);
     border: 1px solid var(--line-strong);
     border-radius: 99px;
     padding: 0.35rem 0.5rem;
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.8);
     max-width: 100%;
     overflow-x: auto;
     scrollbar-width: none;
@@ -148,9 +171,40 @@
     text-transform: uppercase;
   }
 
+  /* Small 3D Art Thumbnails */
+  .thumb-3d {
+    width: 3.75rem;
+    height: 3.75rem;
+    border-radius: 0.85rem;
+    background: #08080b;
+    border: 1px solid var(--line-strong);
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.8);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+  .thumb-3d img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .thumb-3d svg {
+    width: 2.4rem;
+    height: 2.4rem;
+    display: block;
+  }
+  .bento-card:hover .thumb-3d,
+  .work-card:hover .thumb-3d {
+    transform: translateY(-2px) scale(1.05);
+    border-color: var(--acc);
+  }
+
   /* Hero */
   .hero {
-    padding: clamp(3.5rem, 6vw, 5.5rem) 0 clamp(2.5rem, 4vw, 3.5rem);
+    padding: clamp(3.75rem, 6.5vw, 5.75rem) 0 clamp(2.5rem, 4vw, 3.75rem);
   }
   .hero-grid {
     display: grid;
@@ -164,6 +218,7 @@
     gap: 0.5rem;
     border: 1px solid var(--line-strong);
     background: var(--surface);
+    backdrop-filter: blur(10px);
     border-radius: 99px;
     padding: 0.35rem 0.9rem;
     font-family: var(--mono);
@@ -191,7 +246,7 @@
   }
   .hero-bio {
     margin: 0;
-    color: var(--mute);
+    color: #c2c2ce;
     max-width: 58ch;
     font-size: 1rem;
   }
@@ -227,6 +282,7 @@
     background: var(--surface);
     color: var(--ink);
     border: 1px solid var(--line-strong);
+    backdrop-filter: blur(10px);
   }
   .btn-dark:hover {
     border-color: var(--ink);
@@ -241,7 +297,8 @@
   }
   .metric-card {
     background: var(--surface);
-    border: 1px solid var(--line);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--line-strong);
     border-radius: 0.9rem;
     padding: 1.15rem 1.25rem;
   }
@@ -268,7 +325,8 @@
   .ticker-wrap {
     border-top: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
-    background: var(--surface);
+    background: rgba(12, 12, 16, 0.8);
+    backdrop-filter: blur(10px);
     overflow: hidden;
     padding: 0.95rem 0;
     margin-top: 2rem;
@@ -319,7 +377,7 @@
   }
   .sec-head h2 .acc { color: var(--acc); }
 
-  /* Selected Work (01, 02, 03 numbered bento cards from reel) */
+  /* Selected Work (01, 02, 03 with 3D Art Thumbnails) */
   .work-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -327,6 +385,7 @@
   }
   .work-card {
     background: var(--surface);
+    backdrop-filter: blur(12px);
     border: 1px solid var(--line);
     border-radius: 1rem;
     padding: 1.6rem;
@@ -343,7 +402,9 @@
   .work-top {
     display: flex;
     justify-content: space-between;
-    align-items: baseline;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
   }
   .work-num {
     font-family: var(--display);
@@ -357,9 +418,11 @@
     color: var(--mute);
     text-transform: uppercase;
     letter-spacing: 0.08em;
+    display: block;
+    margin-bottom: 0.25rem;
   }
   .work-card h3 {
-    margin: 0.35rem 0 0.5rem;
+    margin: 0.2rem 0 0.5rem;
     font-size: 1.18rem;
     line-height: 1.3;
   }
@@ -369,7 +432,7 @@
     font-size: 0.92rem;
   }
 
-  /* Track Record / Experience Split (exact reel layout!) */
+  /* Track Record / Experience Split */
   .track-split {
     display: grid;
     grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.35fr);
@@ -390,6 +453,11 @@
   }
   .track-list {
     border-top: 1px solid var(--line);
+    background: var(--surface);
+    backdrop-filter: blur(12px);
+    border-radius: 1rem;
+    padding: 0 1.4rem;
+    border: 1px solid var(--line);
   }
   .track-row {
     display: grid;
@@ -399,6 +467,7 @@
     border-bottom: 1px solid var(--line);
     align-items: start;
   }
+  .track-row:last-child { border-bottom: none; }
   .track-row h3 {
     margin: 0;
     font-size: 1.15rem;
@@ -426,17 +495,18 @@
   .track-row.current .track-date {
     background: var(--acc-soft);
     color: var(--acc);
-    border-color: rgba(255, 77, 28, 0.4);
+    border-color: rgba(255, 77, 28, 0.45);
   }
 
   .intern-row {
-    margin-top: 2.25rem;
+    margin-top: 1.25rem;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.15rem;
   }
   .intern-card {
     background: var(--surface);
+    backdrop-filter: blur(12px);
     border: 1px solid var(--line);
     border-radius: 0.9rem;
     padding: 1.25rem 1.4rem;
@@ -490,23 +560,24 @@
   }
   .bento-card {
     background: var(--surface);
+    backdrop-filter: blur(12px);
     border: 1px solid var(--line);
     border-radius: 1rem;
     padding: 1.5rem;
     transition: border-color 0.2s;
   }
   .bento-card:hover { border-color: var(--line-strong); }
+  .card-head-art {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.85rem;
+  }
   .bento-card h3 {
-    margin: 0.35rem 0 0.85rem;
+    margin: 0.3rem 0 0;
     font-size: 1.15rem;
   }
-  .bento-card ul {
-    margin: 0;
-    padding-left: 1.15rem;
-    color: var(--mute);
-    font-size: 0.94rem;
-  }
-  .bento-card li + li { margin-top: 0.4rem; }
   .tags {
     display: flex;
     flex-wrap: wrap;
@@ -523,6 +594,94 @@
     font-size: 0.76rem;
   }
 
+  /* Interactive Hover-Elaborate + Typing Certificates */
+  .cert-hint {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    color: var(--mute);
+    margin: 0.35rem 0 1rem;
+  }
+  .cert-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .cert-item {
+    border: 1px solid var(--line);
+    background: rgba(20, 20, 26, 0.72);
+    border-radius: 0.7rem;
+    padding: 0.75rem 0.95rem;
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
+    outline: none;
+  }
+  .cert-item:hover,
+  .cert-item:focus-visible,
+  .cert-item.is-active {
+    border-color: var(--acc);
+    background: rgba(255, 77, 28, 0.08);
+    transform: translateX(3px);
+  }
+  .cert-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+  .cert-arrow {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--acc);
+    opacity: 0.75;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+  .cert-item:hover .cert-arrow,
+  .cert-item:focus-visible .cert-arrow,
+  .cert-item.is-active .cert-arrow {
+    opacity: 1;
+    transform: translateX(2px);
+  }
+  .cert-detail {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, opacity 0.25s ease, margin-top 0.25s ease;
+  }
+  .cert-item:hover .cert-detail,
+  .cert-item:focus-visible .cert-detail,
+  .cert-item.is-active .cert-detail {
+    max-height: 6rem;
+    opacity: 1;
+    margin-top: 0.55rem;
+  }
+  .cert-typed {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: #d4d4de;
+    border-left: 2px solid var(--acc);
+    padding-left: 0.65rem;
+    min-height: 1.25rem;
+  }
+  .cert-cursor {
+    display: inline-block;
+    width: 0.45rem;
+    height: 0.9em;
+    background: var(--acc);
+    vertical-align: -0.12em;
+    margin-left: 2px;
+    animation: blink 0.8s steps(2, start) infinite;
+  }
+  @keyframes blink {
+    to { visibility: hidden; }
+  }
+
   /* Connect Footer Band */
   .connect-grid {
     display: grid;
@@ -530,7 +689,8 @@
     gap: 1.25rem;
   }
   .connect-cta {
-    background: linear-gradient(135deg, var(--surface) 0%, #161010 100%);
+    background: linear-gradient(135deg, var(--surface) 0%, rgba(28, 16, 14, 0.9) 100%);
+    backdrop-filter: blur(12px);
     border: 1px solid var(--line-strong);
     border-radius: 1rem;
     padding: 1.75rem;
@@ -580,6 +740,12 @@
 </style>
 </head>
 <body>
+  <!-- Scroll-Zoom Agriculture & Tech Background -->
+  <div class="bg-stage" aria-hidden="true">
+    <img id="bg-zoom-img" src="assets/hero-agritech.jpg" alt="">
+  </div>
+  <div class="bg-scrim" aria-hidden="true"></div>
+
   <div class="nav-wrap">
     <nav class="pill-nav" aria-label="Primary">
       <a class="nav-badge" href="#" aria-label="Top">V</a>
@@ -654,7 +820,7 @@
       </div>
     </div>
 
-    <!-- 01 / 02 / 03 Selected Work -->
+    <!-- 01 / 02 / 03 Selected Work with 3D Art Thumbnails -->
     <section id="work">
       <div class="container">
         <div class="sec-head">
@@ -668,8 +834,18 @@
             <div>
               <div class="work-top">
                 <span class="work-num">01</span>
-                <span class="work-type">Paper • 2025</span>
+                <div class="thumb-3d" aria-hidden="true">
+                  <!-- 3D Isometric Blockchain Cube Art -->
+                  <svg viewBox="0 0 64 64" fill="none">
+                    <polygon points="32,8 54,20 32,32 10,20" fill="#ff4d1c" fill-opacity="0.28" stroke="#ff4d1c" stroke-width="2"/>
+                    <polygon points="10,20 32,32 32,56 10,44" fill="#181822" stroke="#34d399" stroke-width="1.8"/>
+                    <polygon points="54,20 32,32 32,56 54,44" fill="#101016" stroke="#ff4d1c" stroke-width="1.8"/>
+                    <circle cx="32" cy="32" r="4" fill="#34d399"/>
+                    <circle cx="32" cy="8" r="3" fill="#ff4d1c"/>
+                  </svg>
+                </div>
               </div>
+              <span class="work-type">Paper • 2025</span>
               <h3>Agricultural Blockchain Technology for Supply Chain Traceability</h3>
               <p>Published in <em>Plant Science Today</em> (PST).</p>
             </div>
@@ -683,8 +859,11 @@
             <div>
               <div class="work-top">
                 <span class="work-num">02</span>
-                <span class="work-type">MBA Thesis</span>
+                <div class="thumb-3d" aria-hidden="true">
+                  <img src="assets/art-sustainability.jpg" alt="">
+                </div>
               </div>
+              <span class="work-type">MBA Thesis</span>
               <h3>Market Potential of Mango Puree</h3>
               <p>Study on aseptic fruit products in Krishnagiri District, Tamil Nadu.</p>
             </div>
@@ -698,8 +877,17 @@
             <div>
               <div class="work-top">
                 <span class="work-num">03</span>
-                <span class="work-type">Automation</span>
+                <div class="thumb-3d" aria-hidden="true">
+                  <!-- 3D Isometric Analytics & Automation Art -->
+                  <svg viewBox="0 0 64 64" fill="none">
+                    <rect x="10" y="34" width="10" height="20" rx="2" fill="#34d399" fill-opacity="0.3" stroke="#34d399" stroke-width="1.8"/>
+                    <rect x="27" y="22" width="10" height="32" rx="2" fill="#ff4d1c" fill-opacity="0.3" stroke="#ff4d1c" stroke-width="1.8"/>
+                    <rect x="44" y="12" width="10" height="42" rx="2" fill="#38bdf8" fill-opacity="0.3" stroke="#38bdf8" stroke-width="1.8"/>
+                    <path d="M12 26 L28 16 L48 8" stroke="#ff4d1c" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </div>
               </div>
+              <span class="work-type">Automation</span>
               <h3>Agriculture News to LinkedIn Pipeline</h3>
               <p>Make.com workflow that drafts and publishes posts from news feeds.</p>
             </div>
@@ -771,7 +959,7 @@
       </div>
     </section>
 
-    <!-- Skills -->
+    <!-- Skills with 3D Art Thumbnails -->
     <section id="skills">
       <div class="container">
         <div class="sec-head">
@@ -790,8 +978,19 @@
 
         <div class="grid-2">
           <article class="bento-card" data-d="tech">
-            <span class="mono-kicker">Analytics</span>
-            <h3>Reporting &amp; analytics</h3>
+            <div class="card-head-art">
+              <div>
+                <span class="mono-kicker">Analytics</span>
+                <h3>Reporting &amp; analytics</h3>
+              </div>
+              <div class="thumb-3d" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <rect x="10" y="34" width="10" height="20" rx="2" fill="#34d399" fill-opacity="0.3" stroke="#34d399" stroke-width="1.8"/>
+                  <rect x="27" y="22" width="10" height="32" rx="2" fill="#ff4d1c" fill-opacity="0.3" stroke="#ff4d1c" stroke-width="1.8"/>
+                  <rect x="44" y="12" width="10" height="42" rx="2" fill="#38bdf8" fill-opacity="0.3" stroke="#38bdf8" stroke-width="1.8"/>
+                </svg>
+              </div>
+            </div>
             <div class="tags">
               <span class="tag">Power BI dashboards</span>
               <span class="tag">Advanced Excel (Pivot, VLOOKUP)</span>
@@ -800,8 +999,15 @@
           </article>
 
           <article class="bento-card" data-d="green">
-            <span class="mono-kicker">Sustainability</span>
-            <h3>Sustainability &amp; ESG compliance</h3>
+            <div class="card-head-art">
+              <div>
+                <span class="mono-kicker">Sustainability</span>
+                <h3>Sustainability &amp; ESG compliance</h3>
+              </div>
+              <div class="thumb-3d" aria-hidden="true">
+                <img src="assets/art-sustainability.jpg" alt="">
+              </div>
+            </div>
             <div class="tags">
               <span class="tag">GHG Protocol (Scope 2 &amp; 3)</span>
               <span class="tag">SBTi frameworks</span>
@@ -811,8 +1017,18 @@
           </article>
 
           <article class="bento-card" data-d="ops">
-            <span class="mono-kicker">Operations &amp; Agri</span>
-            <h3>Operations, leadership &amp; agriculture</h3>
+            <div class="card-head-art">
+              <div>
+                <span class="mono-kicker">Operations &amp; Agri</span>
+                <h3>Operations, leadership &amp; agriculture</h3>
+              </div>
+              <div class="thumb-3d" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <polygon points="32,10 52,22 32,34 12,22" fill="#34d399" fill-opacity="0.22" stroke="#34d399" stroke-width="1.8"/>
+                  <path d="M32 34 V52 M24 42 C24 36 32 34 32 34 C32 34 40 36 40 42" stroke="#ff4d1c" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
             <div class="tags">
               <span class="tag">Market analysis</span>
               <span class="tag">Demand forecasting</span>
@@ -823,8 +1039,18 @@
           </article>
 
           <article class="bento-card" data-d="digital">
-            <span class="mono-kicker">Auditing &amp; Digital</span>
-            <h3>Auditing &amp; digital</h3>
+            <div class="card-head-art">
+              <div>
+                <span class="mono-kicker">Auditing &amp; Digital</span>
+                <h3>Auditing &amp; digital</h3>
+              </div>
+              <div class="thumb-3d" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <path d="M32 10 L50 18 V33 C50 44 41 51 32 55 C23 51 14 44 14 33 V18 Z" fill="#ff4d1c" fill-opacity="0.18" stroke="#ff4d1c" stroke-width="1.8"/>
+                  <path d="M24 32 L30 38 L41 26" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
             <div class="tags">
               <span class="tag">ISO 19011 &amp; ISO 17065</span>
               <span class="tag">Rainforest Alliance &amp; NPOP</span>
@@ -836,7 +1062,7 @@
       </div>
     </section>
 
-    <!-- Education & Certifications -->
+    <!-- Education & Hover-Elaborate Typing Certifications -->
     <section id="education">
       <div class="container">
         <div class="sec-head">
@@ -850,17 +1076,17 @@
           <article class="bento-card">
             <span class="mono-kicker">Pursuing (2026)</span>
             <h3>M.Sc. Environmental Science</h3>
-            <p style="margin:0;color:var(--mute)">IGNOU</p>
+            <p style="margin:0.35rem 0 0;color:var(--mute)">IGNOU</p>
           </article>
           <article class="bento-card">
             <span class="mono-kicker">2022 – 2024</span>
             <h3>MBA, Agri-Business Management</h3>
-            <p style="margin:0;color:var(--mute)">TNAU, Coimbatore</p>
+            <p style="margin:0.35rem 0 0;color:var(--mute)">TNAU, Coimbatore</p>
           </article>
           <article class="bento-card">
             <span class="mono-kicker">2017 – 2021</span>
             <h3>B.Sc. (Hons) Agriculture</h3>
-            <p style="margin:0;color:var(--mute)">TNAU, Coimbatore</p>
+            <p style="margin:0.35rem 0 0;color:var(--mute)">TNAU, Coimbatore</p>
           </article>
         </div>
 
@@ -868,34 +1094,85 @@
           <article class="bento-card">
             <span class="mono-kicker">Certifications</span>
             <h3>Data &amp; Digital</h3>
-            <ul>
-              <li>GHG Accounting Masterclass</li>
-              <li>Business Analytics with AI — IITM Pravartak</li>
-              <li>Google Play Store Listing — Google Play Academy</li>
+            <p class="cert-hint">Move cursor over a certificate to elaborate</p>
+            <ul class="cert-list">
+              <li class="cert-item" tabindex="0" data-detail="2026 • Corporate, Scope 2 Market-Based &amp; Scope 3 GHG Protocol standards.">
+                <div class="cert-title-row">
+                  <span>GHG Accounting Masterclass</span>
+                  <span class="cert-arrow">→</span>
+                </div>
+                <div class="cert-detail"><div class="cert-typed"></div></div>
+              </li>
+              <li class="cert-item" tabindex="0" data-detail="June 2026 • Top Performer • IITM Pravartak &amp; Internshala (Excel, Power BI, SQL, Python).">
+                <div class="cert-title-row">
+                  <span>Business Analytics with AI — IITM Pravartak</span>
+                  <span class="cert-arrow">→</span>
+                </div>
+                <div class="cert-detail"><div class="cert-typed"></div></div>
+              </li>
+              <li class="cert-item" tabindex="0" data-detail="Dec 2023 • Google Play Academy • App store optimization &amp; listing compliance.">
+                <div class="cert-title-row">
+                  <span>Google Play Store Listing — Google Play Academy</span>
+                  <span class="cert-arrow">→</span>
+                </div>
+                <div class="cert-detail"><div class="cert-typed"></div></div>
+              </li>
             </ul>
           </article>
 
           <article class="bento-card">
             <span class="mono-kicker">Certifications</span>
             <h3>Agriculture &amp; Agri-Tech</h3>
-            <ul>
-              <li>AI Applications in Agriculture — ICAR-NAARM</li>
-              <li>Agriculture Machinery Demonstrator — TNSDC</li>
-              <li>Export – Import Management — TNAU</li>
-              <li>Sustainable Logistics &amp; Transportation — Udemy</li>
+            <p class="cert-hint">Move cursor over a certificate to elaborate</p>
+            <ul class="cert-list">
+              <li class="cert-item" tabindex="0" data-detail="2026 • ICAR-NAARM MOOC • Applied AI &amp; digital decision tools in agriculture.">
+                <div class="cert-title-row">
+                  <span>AI Applications in Agriculture — ICAR-NAARM</span>
+                  <span class="cert-arrow">→</span>
+                </div>
+                <div class="cert-detail"><div class="cert-typed"></div></div>
+              </li>
+              <li class="cert-item" tabindex="0" data-detail="Jan 2024 • Govt. of Tamil Nadu / TNSDC • NSQF Level 5, Grade A.">
+                <div class="cert-title-row">
+                  <span>Agriculture Machinery Demonstrator — TNSDC</span>
+                  <span class="cert-arrow">→</span>
+                </div>
+                <div class="cert-detail"><div class="cert-typed"></div></div>
+              </li>
+              <li class="cert-item" tabindex="0" data-detail="Jan 2024 • TNAU &amp; Horizon Academy • Hands-on export-import &amp; agri-trade.">
+                <div class="cert-title-row">
+                  <span>Export – Import Management — TNAU</span>
+                  <span class="cert-arrow">→</span>
+                </div>
+                <div class="cert-detail"><div class="cert-typed"></div></div>
+              </li>
+              <li class="cert-item" tabindex="0" data-detail="Jan 2024 • Udemy • Sustainable supply chain, manufacturing &amp; transportation.">
+                <div class="cert-title-row">
+                  <span>Sustainable Logistics &amp; Transportation — Udemy</span>
+                  <span class="cert-arrow">→</span>
+                </div>
+                <div class="cert-detail"><div class="cert-typed"></div></div>
+              </li>
             </ul>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Interests & Connect -->
+    <!-- Interests (with 3D Hardware Art) & Connect -->
     <section id="contact" style="border-bottom:none">
       <div class="container">
         <div class="connect-grid">
           <article class="bento-card" id="hobbies">
-            <span class="mono-kicker">Beyond Work</span>
-            <h3>Interests, hobbies &amp; languages</h3>
+            <div class="card-head-art">
+              <div>
+                <span class="mono-kicker">Beyond Work</span>
+                <h3>Interests, hobbies &amp; languages</h3>
+              </div>
+              <div class="thumb-3d" aria-hidden="true">
+                <img src="assets/art-hardware.jpg" alt="">
+              </div>
+            </div>
             <div class="tags">
               <span class="tag">New technology &amp; agri-tech</span>
               <span class="tag">Computer &amp; system hardware</span>
@@ -933,6 +1210,25 @@
   </footer>
 
   <script>
+    // Scroll-driven background zoom-in effect
+    const bgImg = document.getElementById('bg-zoom-img');
+    let ticking = false;
+    const updateZoom = () => {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      const scale = 1 + progress * 0.28;
+      bgImg.style.transform = `scale(${scale.toFixed(4)})`;
+      ticking = false;
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(updateZoom);
+        ticking = true;
+      }
+    }, { passive: true });
+    updateZoom();
+
+    // Skills filter
     const buttons = document.querySelectorAll('.filter-bar button');
     buttons.forEach(btn => {
       btn.onclick = () => {
@@ -943,6 +1239,47 @@
       };
     });
 
+    // Individual Certificate hover-elaboration + typing animation (starts ONLY on hover/focus)
+    const certItems = document.querySelectorAll('.cert-item');
+    certItems.forEach(item => {
+      const out = item.querySelector('.cert-typed');
+      const fullText = item.dataset.detail || '';
+      let timer = null;
+
+      const startTyping = () => {
+        clearInterval(timer);
+        let idx = 0;
+        out.innerHTML = '<span class="cert-cursor"></span>';
+        timer = setInterval(() => {
+          idx += 1;
+          out.textContent = fullText.slice(0, idx);
+          const cursor = document.createElement('span');
+          cursor.className = 'cert-cursor';
+          out.appendChild(cursor);
+          if (idx >= fullText.length) {
+            clearInterval(timer);
+          }
+        }, 16);
+      };
+
+      const stopTyping = () => {
+        clearInterval(timer);
+        item.classList.remove('is-active');
+        out.textContent = '';
+      };
+
+      item.addEventListener('mouseenter', startTyping);
+      item.addEventListener('focus', startTyping);
+      item.addEventListener('mouseleave', stopTyping);
+      item.addEventListener('blur', stopTyping);
+      item.addEventListener('click', () => {
+        const active = item.classList.toggle('is-active');
+        if (active) startTyping();
+        else stopTyping();
+      });
+    });
+
+    // Copy email
     const copyBtn = document.getElementById('copy-email');
     copyBtn.onclick = async () => {
       try {
