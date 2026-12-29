@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Vignesh Boopalan | Sustainability, Analytics &amp; Agri-Business</title>
@@ -9,40 +9,28 @@
 <meta property="og:type" content="website">
 <meta name="claude:search" content="Personal portfolio page for Vignesh Boopalan covering his work in agricultural sales operations, sustainability reporting, data analytics, research, projects and education.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23186a42'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='system-ui,sans-serif' font-size='34' font-weight='800' fill='%23ffffff'%3EV%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23eb0028'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='system-ui,sans-serif' font-size='34' font-weight='800' fill='%23ffffff'%3EV%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root, :root[data-theme="dark"] {
-    color-scheme: dark;
-    --bg: #070d0a;
-    --surface: #0f1a15;
-    --surface-soft: #15241d;
-    --ink: #f1f6f3;
-    --mute: #9bb0a5;
-    --acc: #52d692;
-    --acc-hover: #6ee7a8;
-    --acc-soft: rgba(82, 214, 146, 0.13);
-    --on: #05120b;
-    --line: #1f3329;
-    --shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.65);
-    --shadow-hover: 0 22px 44px -14px rgba(82, 214, 146, 0.18);
-  }
-  :root[data-theme="light"] {
-    color-scheme: light;
-    --bg: #f6f8f7;
-    --surface: #ffffff;
-    --surface-soft: #eef4f0;
-    --ink: #0f1c16;
-    --mute: #4b5d54;
-    --acc: #186a42;
-    --acc-hover: #135535;
-    --acc-soft: rgba(24, 106, 66, 0.1);
-    --on: #ffffff;
-    --line: #d6e2db;
-    --shadow: 0 10px 30px -12px rgba(15, 28, 22, 0.08);
-    --shadow-hover: 0 18px 38px -14px rgba(24, 106, 66, 0.18);
+  :root {
+    --red: #eb0028;
+    --red-hover: #c90022;
+    --emerald: #10b981;
+    --blue: #3b82f6;
+    --cyan: #06b6d4;
+    --light-bg: #ffffff;
+    --light-soft: #f6f7f9;
+    --light-ink: #111315;
+    --light-mute: #5a626a;
+    --light-line: #e4e7ec;
+    --dark-bg: #000000;
+    --dark-surface: #0b0e11;
+    --dark-surface-2: #12161b;
+    --dark-ink: #ffffff;
+    --dark-mute: #9ca3af;
+    --dark-line: #1f242c;
   }
 
   * { box-sizing: border-box; }
@@ -51,360 +39,437 @@
     margin: 0;
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
-    background: var(--bg);
-    background-image:
-      radial-gradient(ellipse 80% 50% at 15% -10%, var(--acc-soft), transparent 60%),
-      radial-gradient(ellipse 60% 45% at 90% 10%, var(--acc-soft), transparent 55%);
-    color: var(--ink);
+    background: var(--dark-bg);
+    color: var(--dark-ink);
     font: 1rem/1.65 "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
 
   a { color: inherit; }
 
   .container {
     width: 100%;
-    max-width: 78rem;
+    max-width: 74rem;
     margin: 0 auto;
-    padding: 0 clamp(1.25rem, 3vw, 2.5rem);
+    padding: 0 clamp(1.25rem, 3.5vw, 2.75rem);
   }
 
-  /* Top bar */
-  .topbar {
+  /* Adaptive Sticky Sub-Nav (OnePlus 7 style) */
+  .subnav {
     position: sticky;
     top: 0;
-    z-index: 20;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    background: color-mix(in srgb, var(--bg) 82%, transparent);
-    border-bottom: 1px solid var(--line);
+    z-index: 40;
+    height: 3.75rem;
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--light-ink);
+    border-bottom: 1px solid var(--light-line);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
   }
-  .topbar-inner {
+  .subnav.is-dark {
+    background: rgba(0, 0, 0, 0.88);
+    color: var(--dark-ink);
+    border-bottom-color: var(--dark-line);
+  }
+  .subnav-inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    min-height: 4.25rem;
+    width: 100%;
   }
   .brand {
     display: inline-flex;
     align-items: center;
-    gap: 0.65rem;
-    font-weight: 800;
+    gap: 0.6rem;
+    font-weight: 700;
     font-size: 1.05rem;
-    text-decoration: none;
     letter-spacing: -0.02em;
+    text-decoration: none;
     flex-shrink: 0;
   }
-  .brand-mark {
-    width: 2rem;
-    height: 2rem;
+  .brand-dot {
+    width: 0.55rem;
+    height: 0.55rem;
     border-radius: 50%;
-    background: var(--acc);
-    color: var(--on);
-    display: grid;
-    place-items: center;
-    font-size: 0.95rem;
-    font-weight: 800;
+    background: var(--red);
+    box-shadow: 0 0 0 4px rgba(235, 0, 40, 0.16);
   }
-  .top-links {
+  .nav-right {
     display: flex;
     align-items: center;
-    gap: 0.35rem;
+    gap: 1.25rem;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
     overflow-x: auto;
     scrollbar-width: none;
   }
-  .top-links::-webkit-scrollbar { display: none; }
-  .top-links a {
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a {
     text-decoration: none;
-    color: var(--mute);
-    font-size: 0.92rem;
+    font-size: 0.88rem;
     font-weight: 600;
-    padding: 0.4rem 0.75rem;
-    border-radius: 99px;
+    opacity: 0.72;
     white-space: nowrap;
-    transition: color 0.2s, background-color 0.2s;
+    transition: opacity 0.2s, color 0.2s;
   }
-  .top-links a:hover {
-    color: var(--ink);
-    background: var(--acc-soft);
+  .nav-links a:hover { opacity: 1; }
+  .nav-cta {
+    background: var(--red);
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.84rem;
+    font-weight: 700;
+    padding: 0.48rem 1.1rem;
+    border-radius: 4px;
+    white-space: nowrap;
+    transition: background-color 0.2s, transform 0.15s;
   }
-  .theme-btn {
-    border: 1px solid var(--line);
-    background: var(--surface);
-    color: var(--ink);
-    border-radius: 99px;
-    padding: 0.4rem 0.85rem;
-    font: inherit;
-    font-size: 0.85rem;
-    font-weight: 600;
-    cursor: pointer;
-    flex-shrink: 0;
-    transition: border-color 0.2s, background-color 0.2s;
+  .nav-cta:hover {
+    background: var(--red-hover);
+    transform: translateY(-1px);
   }
-  .theme-btn:hover {
-    border-color: var(--acc);
-    background: var(--acc-soft);
+
+  /* Alternating Light & Dark Editorial Bands */
+  .band {
+    padding: clamp(4rem, 7vw, 6.5rem) 0;
+    position: relative;
   }
+  .band-light {
+    background: var(--light-bg);
+    color: var(--light-ink);
+  }
+  .band-soft {
+    background: var(--light-soft);
+    color: var(--light-ink);
+  }
+  .band-dark {
+    background: var(--dark-bg);
+    color: var(--dark-ink);
+  }
+
+  /* Split Editorial Section Header (OnePlus 7 signature) */
+  .split-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: end;
+    margin-bottom: clamp(2.25rem, 4vw, 3.5rem);
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.5rem;
+  }
+  .eyebrow-red { color: var(--red); }
+  .eyebrow-emerald {
+    background: linear-gradient(90deg, #10b981, #34d399);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .eyebrow-blue {
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .eyebrow-cyan {
+    background: linear-gradient(90deg, #06b6d4, #3b82f6);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  h1, h2, h3 {
+    margin: 0;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+  }
+  h2 {
+    font-size: clamp(2rem, 3.6vw, 3rem);
+    font-weight: 800;
+  }
+  .split-copy {
+    font-size: 1.02rem;
+    line-height: 1.65;
+    margin: 0;
+  }
+  .band-light .split-copy, .band-soft .split-copy { color: var(--light-mute); }
+  .band-dark .split-copy { color: var(--dark-mute); }
 
   /* Hero */
   .hero {
-    padding: clamp(2.5rem, 5vw, 4.5rem) 0 clamp(2.5rem, 4vw, 3.5rem);
-    display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-    gap: clamp(2rem, 4vw, 3.5rem);
-    align-items: center;
+    padding: clamp(3.5rem, 6.5vw, 5.5rem) 0 clamp(3rem, 5vw, 4.5rem);
+    text-align: center;
   }
-  .eyebrow {
+  .hero-kicker {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    border: 1px solid var(--line);
-    background: var(--surface);
-    color: var(--acc);
-    border-radius: 99px;
-    padding: 0.35rem 0.95rem;
-    font-size: 0.88rem;
+    gap: 0.55rem;
+    font-size: 0.9rem;
     font-weight: 700;
-    box-shadow: var(--shadow);
+    color: var(--red);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
   }
   .hero h1 {
-    font-size: clamp(2.4rem, 4.5vw, 3.85rem);
-    line-height: 1.1;
-    letter-spacing: -0.03em;
-    margin: 1rem 0 0.6rem;
+    font-size: clamp(2.8rem, 6vw, 4.75rem);
+    font-weight: 800;
+    margin-bottom: 0.75rem;
   }
-  .hero-role {
-    display: block;
-    font-size: clamp(1.05rem, 1.5vw, 1.25rem);
-    font-weight: 700;
-    color: var(--acc);
-    margin-bottom: 0.9rem;
+  .hero-tagline {
+    font-size: clamp(1.2rem, 2.2vw, 1.65rem);
+    font-weight: 600;
+    color: var(--light-ink);
+    margin-bottom: 1rem;
   }
-  .hero p {
-    color: var(--mute);
-    font-size: 1.04rem;
+  .hero-sub {
     max-width: 60ch;
-    margin: 0 0 1.6rem;
+    margin: 0 auto 2rem;
+    color: var(--light-mute);
+    font-size: 1.04rem;
   }
   .hero-actions {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    align-items: center;
-  }
-  .btn, .btn-outline {
-    display: inline-flex;
-    align-items: center;
     justify-content: center;
-    border-radius: 99px;
-    padding: 0.7rem 1.35rem;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-bottom: 3rem;
+  }
+  .btn-primary {
+    background: var(--red);
+    color: #fff;
+    border: 1px solid var(--red);
+    padding: 0.8rem 1.75rem;
+    border-radius: 4px;
     font: inherit;
     font-weight: 700;
     font-size: 0.95rem;
     text-decoration: none;
     cursor: pointer;
-    transition: transform 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+    transition: background-color 0.2s, transform 0.15s;
   }
-  .btn {
-    background: var(--acc);
-    color: var(--on);
-    border: 1px solid transparent;
-    box-shadow: var(--shadow);
-  }
-  .btn:hover {
-    background: var(--acc-hover);
+  .btn-primary:hover {
+    background: var(--red-hover);
     transform: translateY(-2px);
-    box-shadow: var(--shadow-hover);
   }
-  .btn-outline {
-    background: var(--surface);
-    color: var(--ink);
-    border: 1px solid var(--line);
+  .btn-ghost {
+    background: transparent;
+    color: inherit;
+    border: 1px solid currentColor;
+    padding: 0.8rem 1.75rem;
+    border-radius: 4px;
+    font: inherit;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    cursor: pointer;
+    opacity: 0.85;
+    transition: opacity 0.2s, transform 0.15s;
   }
-  .btn-outline:hover {
-    border-color: var(--acc);
-    background: var(--acc-soft);
+  .btn-ghost:hover {
+    opacity: 1;
     transform: translateY(-2px);
   }
 
-  .hero-panel {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 1.5rem;
-    padding: 1.75rem;
-    box-shadow: var(--shadow);
+  /* 4-Column Borderless Spec Strip (OnePlus 7 signature) */
+  .spec-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--light-line);
+    border-bottom: 1px solid var(--light-line);
+    padding: 1.75rem 0;
+    gap: 1.5rem;
+    text-align: center;
   }
-  .photo {
-    width: 8.5rem;
-    height: 8.5rem;
-    margin: 0 auto 1.5rem;
+  .spec-item {
+    position: relative;
+    padding: 0 0.75rem;
+  }
+  .spec-item + .spec-item::before {
+    content: "";
+    position: absolute;
+    left: -0.75rem;
+    top: 15%;
+    bottom: 15%;
+    width: 1px;
+    background: var(--light-line);
+  }
+  .spec-item b {
+    display: block;
+    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--light-ink);
+  }
+  .spec-item span {
+    display: block;
+    font-size: 0.88rem;
+    color: var(--light-mute);
+    margin-top: 0.25rem;
+  }
+
+  /* Dark Hardware-Style Showcase Banner */
+  .hardware-banner {
+    margin-top: 2.75rem;
+    background: radial-gradient(circle at 20% 20%, rgba(235, 0, 40, 0.22), transparent 55%),
+                radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.18), transparent 50%),
+                #080a0c;
+    color: #fff;
+    border-radius: 1rem;
+    padding: clamp(2rem, 4vw, 3rem);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 2rem;
+    text-align: left;
+    border: 1px solid #1e232a;
+  }
+  .monogram {
+    width: 5.5rem;
+    height: 5.5rem;
     border-radius: 50%;
-    background: linear-gradient(135deg, var(--acc), var(--acc-hover));
-    color: var(--on);
+    background: linear-gradient(135deg, var(--red), #9b001c);
     display: grid;
     place-items: center;
-    font-size: 3.25rem;
+    font-size: 2.25rem;
     font-weight: 800;
-    box-shadow: 0 0 0 0.65rem var(--surface-soft), 0 0 0 0.75rem var(--line);
+    color: #fff;
+    box-shadow: 0 0 0 8px rgba(235, 0, 40, 0.14);
+    flex-shrink: 0;
   }
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.85rem;
-  }
-  .stat-box {
-    background: var(--surface-soft);
-    border: 1px solid var(--line);
-    border-radius: 1rem;
-    padding: 0.9rem 1rem;
-  }
-  .stat-box b {
-    display: block;
-    font-size: 1.3rem;
-    line-height: 1.2;
-    color: var(--acc);
-    margin-bottom: 0.2rem;
-  }
-  .stat-box span {
-    display: block;
-    font-size: 0.85rem;
-    color: var(--mute);
-    font-weight: 500;
-  }
-
-  /* Sections */
-  section {
-    border-top: 1px solid var(--line);
-    padding: clamp(2.5rem, 4.5vw, 3.75rem) 0;
-    scroll-margin-top: 4.5rem;
-  }
-  .section-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 1.75rem;
-  }
-  small.kicker {
-    display: inline-block;
-    color: var(--acc);
-    font-weight: 700;
-    font-size: 0.82rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+  .hardware-banner h3 {
+    font-size: 1.35rem;
     margin-bottom: 0.35rem;
   }
-  h2 {
+  .hardware-banner p {
     margin: 0;
-    font-size: clamp(1.65rem, 2.5vw, 2.15rem);
-    letter-spacing: -0.025em;
-    line-height: 1.2;
+    color: #a6b0ba;
+    font-size: 0.96rem;
   }
-  h3 {
-    margin: 0.3rem 0 0.45rem;
-    font-size: 1.12rem;
-    line-height: 1.35;
-    letter-spacing: -0.01em;
-  }
-  p {
-    color: var(--mute);
-    margin: 0.35rem 0 0;
+  .hardware-pill {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 0.45rem 0.95rem;
+    border-radius: 99px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #e5e7eb;
+    white-space: nowrap;
   }
 
-  /* Filter nav */
+  /* Filter Bar (Dark Band) */
   .filter-bar {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
+    justify-content: flex-end;
   }
   .filter-bar button {
-    border: 1px solid var(--line);
-    background: var(--surface);
-    color: var(--ink);
-    border-radius: 99px;
+    background: transparent;
+    color: var(--dark-mute);
+    border: 1px solid var(--dark-line);
+    border-radius: 4px;
     padding: 0.45rem 1rem;
     font: inherit;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     font-weight: 600;
     cursor: pointer;
-    transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;
+    transition: all 0.2s;
   }
   .filter-bar button:hover {
-    border-color: var(--acc);
-    transform: translateY(-1px);
+    color: #fff;
+    border-color: #4b5563;
   }
   .filter-bar button[aria-pressed="true"] {
-    background: var(--acc);
-    color: var(--on);
-    border-color: var(--acc);
+    background: var(--red);
+    color: #fff;
+    border-color: var(--red);
   }
 
-  /* Grids and cards */
-  .grid {
+  /* Skills Editorial Grid (Dark Band) */
+  .skills-grid {
     display: grid;
-    gap: 1.15rem;
-    grid-template-columns: repeat(auto-fit, minmax(17.5rem, 1fr));
-  }
-  .grid-2 {
-    display: grid;
-    gap: 1.15rem;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
   }
-  .grid-3 {
-    display: grid;
-    gap: 1.15rem;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .skill-block {
+    background: var(--dark-surface);
+    border: 1px solid var(--dark-line);
+    border-radius: 0.75rem;
+    padding: 1.75rem;
+    transition: border-color 0.25s, transform 0.25s;
   }
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 1.15rem;
-    padding: 1.4rem;
-    box-shadow: var(--shadow);
-    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
-  }
-  .card:hover {
+  .skill-block:hover {
+    border-color: #364150;
     transform: translateY(-3px);
-    border-color: color-mix(in srgb, var(--acc) 55%, var(--line));
-    box-shadow: var(--shadow-hover);
   }
-  .card small {
-    color: var(--acc);
-    font-weight: 700;
-    font-size: 0.82rem;
-    letter-spacing: 0.02em;
-  }
-  .card ul {
-    margin: 0.65rem 0 0;
-    padding-left: 1.15rem;
-    color: var(--mute);
-    font-size: 0.94rem;
-  }
-  .card li + li {
-    margin-top: 0.35rem;
+  .skill-block h3 {
+    font-size: 1.25rem;
+    margin: 0.35rem 0 1rem;
   }
   .tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.45rem;
-    margin-top: 0.85rem;
+    gap: 0.5rem;
   }
   .tag {
     display: inline-block;
-    background: var(--surface-soft);
-    border: 1px solid var(--line);
-    color: var(--ink);
-    border-radius: 99px;
-    padding: 0.25rem 0.75rem;
-    font-size: 0.84rem;
+    background: var(--dark-surface-2);
+    border: 1px solid var(--dark-line);
+    color: #e5e7eb;
+    border-radius: 4px;
+    padding: 0.32rem 0.75rem;
+    font-size: 0.85rem;
     font-weight: 500;
   }
+  .band-light .tag, .band-soft .tag {
+    background: var(--light-soft);
+    border-color: var(--light-line);
+    color: var(--light-ink);
+  }
 
-  /* Experience timeline */
+  /* Selected Work (Open 3-Column Editorial Columns on Light) */
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+    border-top: 1px solid var(--light-line);
+    padding-top: 2rem;
+  }
+  .work-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .work-item small {
+    color: var(--red);
+    font-weight: 700;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .work-item h3 {
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
+  .work-item p {
+    margin: 0;
+    color: var(--light-mute);
+    font-size: 0.95rem;
+  }
+
+  /* Career Timeline (Soft Light Band) */
   .timeline {
-    position: relative;
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
@@ -414,27 +479,25 @@
     grid-template-columns: 13.5rem 2.25rem minmax(0, 1fr);
     align-items: start;
     gap: 0.75rem;
-    position: relative;
   }
   .timeline-date {
     text-align: right;
-    padding-top: 1.35rem;
+    padding-top: 1.25rem;
   }
   .timeline-date span {
     display: inline-block;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    color: var(--acc);
-    font-size: 0.82rem;
+    font-size: 0.84rem;
     font-weight: 700;
-    padding: 0.3rem 0.75rem;
-    border-radius: 99px;
-    box-shadow: var(--shadow);
+    padding: 0.3rem 0.8rem;
+    border-radius: 4px;
+    background: #fff;
+    border: 1px solid var(--light-line);
+    color: var(--light-ink);
   }
   .timeline-item.current .timeline-date span {
-    background: var(--acc);
-    color: var(--on);
-    border-color: var(--acc);
+    background: var(--red);
+    color: #fff;
+    border-color: var(--red);
   }
   .timeline-rail {
     position: relative;
@@ -449,389 +512,548 @@
     top: 0;
     bottom: -1.5rem;
     width: 2px;
-    background: var(--line);
+    background: var(--light-line);
   }
-  .timeline-item:first-child .timeline-rail::before {
-    top: 1.85rem;
-  }
-  .timeline-item:last-child .timeline-rail::before {
-    bottom: auto;
-    height: 1.85rem;
-  }
+  .timeline-item:first-child .timeline-rail::before { top: 1.85rem; }
+  .timeline-item:last-child .timeline-rail::before { bottom: auto; height: 1.85rem; }
   .timeline-dot {
     position: relative;
     z-index: 1;
-    width: 0.9rem;
-    height: 0.9rem;
+    width: 0.85rem;
+    height: 0.85rem;
     border-radius: 50%;
-    background: var(--surface);
-    border: 3px solid var(--line);
-    transition: border-color 0.2s, transform 0.2s;
+    background: #fff;
+    border: 3px solid #cbd5e1;
   }
   .timeline-item.current .timeline-dot {
-    background: var(--acc);
-    border-color: var(--acc);
-    box-shadow: 0 0 0 5px var(--acc-soft);
+    background: var(--red);
+    border-color: var(--red);
+    box-shadow: 0 0 0 5px rgba(235, 0, 40, 0.14);
   }
-  .timeline-item:hover .timeline-dot {
-    border-color: var(--acc);
-    transform: scale(1.15);
+  .role-card {
+    background: #fff;
+    border: 1px solid var(--light-line);
+    border-left: 4px solid var(--light-line);
+    border-radius: 0.75rem;
+    padding: 1.35rem 1.5rem;
+    transition: border-left-color 0.2s, transform 0.2s;
   }
-  .timeline-item .card {
-    border-left: 4px solid var(--line);
+  .timeline-item.current .role-card {
+    border-left-color: var(--red);
   }
-  .timeline-item.current .card {
-    border-left-color: var(--acc);
+  .role-card:hover {
+    border-left-color: var(--red);
+    transform: translateY(-2px);
   }
-  .timeline-item:hover .card {
-    border-left-color: var(--acc);
+  .role-card small {
+    color: var(--red);
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .role-card h3 {
+    font-size: 1.2rem;
+    margin: 0.25rem 0;
   }
   .org-line {
-    font-size: 0.92rem;
+    font-size: 0.93rem;
     font-weight: 600;
-    color: var(--ink);
-    margin-top: 0.15rem;
+    color: var(--light-ink);
+  }
+  .role-card p {
+    margin: 0.35rem 0 0;
+    color: var(--light-mute);
+    font-size: 0.95rem;
   }
 
-  /* Bottom split for Hobbies + Contact */
-  .bottom-grid {
+  .internships-wrap {
+    margin-top: 3rem;
+    padding-top: 2.25rem;
+    border-top: 1px solid var(--light-line);
+  }
+  .internships-wrap h3.sub-title {
+    font-size: 1.35rem;
+    margin-bottom: 1.25rem;
+  }
+  .grid-2 {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.5rem;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  /* Education & Certifications (Dark Band) */
+  .edu-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--dark-line);
+    border-bottom: 1px solid var(--dark-line);
+    padding: 2rem 0;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+  .edu-item small {
+    color: var(--emerald);
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+  }
+  .edu-item h3 {
+    font-size: 1.2rem;
+    margin: 0.35rem 0 0.25rem;
+  }
+  .edu-item p {
+    margin: 0;
+    color: var(--dark-mute);
+    font-size: 0.94rem;
+  }
+  .cert-card {
+    background: var(--dark-surface);
+    border: 1px solid var(--dark-line);
+    border-radius: 0.75rem;
+    padding: 1.75rem;
+  }
+  .cert-card h3 {
+    font-size: 1.25rem;
+    margin: 0.35rem 0 0.9rem;
+  }
+  .cert-card ul {
+    margin: 0;
+    padding-left: 1.15rem;
+    color: var(--dark-mute);
+  }
+  .cert-card li + li {
+    margin-top: 0.45rem;
+  }
+
+  /* Interests & Connect (Light Band) */
+  .connect-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+    gap: 2rem;
     align-items: stretch;
   }
-  .contact-card {
-    background: linear-gradient(135deg, var(--surface) 0%, var(--surface-soft) 100%);
-    border: 1px solid var(--line);
-    border-radius: 1.25rem;
+  .interest-box {
+    background: var(--light-soft);
+    border: 1px solid var(--light-line);
+    border-radius: 0.75rem;
     padding: 1.75rem;
-    box-shadow: var(--shadow);
+  }
+  .interest-box h3 {
+    font-size: 1.45rem;
+    margin: 0.25rem 0 1rem;
+  }
+  .interest-box p {
+    margin: 1rem 0 0;
+    color: var(--light-mute);
+    font-size: 0.95rem;
+  }
+  .connect-box {
+    background: #080a0c;
+    color: #fff;
+    border-radius: 0.75rem;
+    padding: 2rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 1.25rem;
+    gap: 1.5rem;
+  }
+  .connect-box p {
+    margin: 0.5rem 0 0;
+    color: #a6b0ba;
   }
   .contact-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.7rem;
+    gap: 0.75rem;
   }
 
   footer {
-    border-top: 1px solid var(--line);
-    padding: 1.75rem 0 2.5rem;
-    color: var(--mute);
+    background: var(--dark-bg);
+    color: var(--dark-mute);
+    border-top: 1px solid var(--dark-line);
+    padding: 2rem 0;
     font-size: 0.88rem;
+  }
+  .footer-inner {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 0.75rem;
   }
 
+  /* Scroll Reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: none;
+  }
   [hidden] { display: none !important; }
 
   @media (max-width: 960px) {
-    .hero { grid-template-columns: 1fr; }
-    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
-    .timeline-item { grid-template-columns: 1.75rem minmax(0, 1fr); gap: 0.35rem 0.75rem; }
+    .split-head, .skills-grid, .work-grid, .grid-2, .grid-3, .edu-strip, .connect-grid {
+      grid-template-columns: 1fr;
+    }
+    .spec-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .spec-item + .spec-item::before { display: none; }
+    .hardware-banner {
+      grid-template-columns: 1fr;
+      text-align: center;
+      justify-items: center;
+    }
+    .filter-bar { justify-content: flex-start; }
+    .timeline-item {
+      grid-template-columns: 1.75rem minmax(0, 1fr);
+      gap: 0.35rem 0.75rem;
+    }
     .timeline-date { grid-column: 2; text-align: left; padding-top: 0; }
     .timeline-rail { grid-column: 1; grid-row: 1 / span 2; padding-top: 0.45rem; }
     .timeline-item:first-child .timeline-rail::before { top: 0.75rem; }
     .timeline-item:last-child .timeline-rail::before { height: 0.75rem; }
-    .bottom-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 640px) {
-    .topbar-inner { flex-wrap: wrap; padding: 0.6rem 0; }
-    .top-links { order: 3; width: 100%; padding-bottom: 0.25rem; }
-    .grid-2 { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .spec-strip { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
+  <header class="subnav" id="subnav">
+    <div class="container subnav-inner">
       <a class="brand" href="#">
-        <span class="brand-mark">V</span>
+        <span class="brand-dot" aria-hidden="true"></span>
         <span>Vignesh Boopalan</span>
       </a>
-      <nav class="top-links" aria-label="Primary">
-        <a href="#skills">Skills</a>
-        <a href="#research">Selected work</a>
-        <a href="#experience">Experience</a>
-        <a href="#education">Education</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">Theme</button>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#skills">Skills</a>
+          <a href="#research">Selected work</a>
+          <a href="#experience">Experience</a>
+          <a href="#education">Credentials</a>
+        </nav>
+        <a class="nav-cta" href="#contact">Let’s connect</a>
+      </div>
     </div>
   </header>
 
-  <main class="container">
-    <section class="hero" style="border-top:none">
-      <div>
-        <span class="eyebrow">Sustainability, analytics and agri-business</span>
-        <h1>Hi, I’m Vignesh Boopalan</h1>
-        <b class="hero-role">Agri Sales Manager (Field Operations &amp; Compliance Analytics), Vishakan Biotech</b>
-        <p>Sustainability &amp; Reporting Analytics professional with 2+ years of hands-on experience in Power BI dashboarding, Advanced Excel validation controls, ~200 MW I-REC lifecycle verification, and compliance auditing across South India. Passionate about emerging agri-tech, sustainability, and computer &amp; system hardware.</p>
+  <main>
+    <!-- Band 1: Light Hero -->
+    <section class="band-light hero" data-nav="light">
+      <div class="container">
+        <div class="hero-kicker">Sustainability • Analytics • Agri-Business</div>
+        <h1>Vignesh Boopalan</h1>
+        <div class="hero-tagline">Agri Sales Manager — Field Operations &amp; Compliance Analytics</div>
+        <p class="hero-sub">Sustainability &amp; Reporting Analytics professional with 2+ years of hands-on experience in Power BI dashboarding, Advanced Excel validation controls, ~200 MW I-REC lifecycle verification, and compliance auditing across South India. Passionate about emerging agri-tech, sustainability, and computer &amp; system hardware.</p>
         <div class="hero-actions">
-          <a class="btn" href="#research">See my work</a>
-          <a class="btn-outline" href="#contact">Contact me</a>
+          <a class="btn-primary" href="#research">Explore selected work</a>
+          <a class="btn-ghost" href="#experience">View career timeline</a>
         </div>
-      </div>
 
-      <div class="hero-panel">
-        <div class="photo" aria-label="Vignesh Boopalan monogram">V</div>
-        <div class="stats">
-          <div class="stat-box">
+        <div class="spec-strip">
+          <div class="spec-item">
             <b>2+ yrs</b>
             <span>Analytics &amp; sustainability</span>
           </div>
-          <div class="stat-box">
+          <div class="spec-item">
             <b>~200 MW</b>
             <span>I-REC lifecycle verification</span>
           </div>
-          <div class="stat-box">
+          <div class="spec-item">
             <b>6 Districts</b>
             <span>TN &amp; Kerala operations</span>
           </div>
-          <div class="stat-box">
+          <div class="spec-item">
             <b>IIT-M</b>
             <span>Pravartak Top Performer</span>
           </div>
         </div>
-      </div>
-    </section>
 
-    <section id="skills">
-      <div class="section-head">
-        <div>
-          <small class="kicker">Expertise</small>
-          <h2>Skills</h2>
-        </div>
-        <nav class="filter-bar" aria-label="Filter skills">
-          <button data-f="all" aria-pressed="true">All</button>
-          <button data-f="tech" aria-pressed="false">Analytics</button>
-          <button data-f="green" aria-pressed="false">Sustainability</button>
-          <button data-f="ops" aria-pressed="false">Operations &amp; Agri</button>
-          <button data-f="digital" aria-pressed="false">Auditing &amp; Digital</button>
-        </nav>
-      </div>
-      <div class="grid">
-        <article class="card" data-d="tech">
-          <h3>Reporting &amp; analytics</h3>
-          <div class="tags">
-            <span class="tag">Power BI dashboards</span>
-            <span class="tag">Advanced Excel (Pivot, VLOOKUP)</span>
-            <span class="tag">Make.com automation</span>
-          </div>
-        </article>
-        <article class="card" data-d="green">
-          <h3>Sustainability &amp; ESG compliance</h3>
-          <div class="tags">
-            <span class="tag">GHG Protocol (Scope 2 &amp; 3)</span>
-            <span class="tag">SBTi frameworks</span>
-            <span class="tag">I-REC verification (~200 MW)</span>
-            <span class="tag">BRSR, GRI &amp; ESRS awareness</span>
-          </div>
-        </article>
-        <article class="card" data-d="ops">
-          <h3>Operations, leadership &amp; agriculture</h3>
-          <div class="tags">
-            <span class="tag">Market analysis</span>
-            <span class="tag">Demand forecasting</span>
-            <span class="tag">Field team leadership</span>
-            <span class="tag">Multi-district KPI governance</span>
-            <span class="tag">Stakeholder reporting</span>
-          </div>
-        </article>
-        <article class="card" data-d="digital">
-          <h3>Auditing &amp; digital</h3>
-          <div class="tags">
-            <span class="tag">ISO 19011 &amp; ISO 17065</span>
-            <span class="tag">Rainforest Alliance &amp; NPOP</span>
-            <span class="tag">SEO optimisation</span>
-            <span class="tag">Play Store listing</span>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="research">
-      <div class="section-head">
-        <div>
-          <small class="kicker">Research and projects</small>
-          <h2>Selected work</h2>
-        </div>
-      </div>
-      <div class="grid-3">
-        <article class="card">
-          <small>Published research paper, 2025</small>
-          <h3>Agricultural Blockchain Technology for Supply Chain Traceability</h3>
-          <p>Published in <em>Plant Science Today</em> (PST).</p>
-        </article>
-        <article class="card">
-          <small>MBA thesis</small>
-          <h3>Market potential of mango puree</h3>
-          <p>Market potential study of mango puree from aseptic fruit products in Krishnagiri District, Tamil Nadu.</p>
-        </article>
-        <article class="card">
-          <small>Automation</small>
-          <h3>Agriculture news to LinkedIn posts</h3>
-          <p>A Make.com pipeline that drafts and posts content from news feeds.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="experience">
-      <div class="section-head">
-        <div>
-          <small class="kicker">Career</small>
-          <h2>Experience</h2>
-        </div>
-      </div>
-      <div class="timeline">
-        <div class="timeline-item current">
-          <div class="timeline-date"><span>July 2026 – Present</span></div>
-          <div class="timeline-rail" aria-hidden="true"><div class="timeline-dot"></div></div>
-          <article class="card">
-            <small>Current role</small>
-            <h3>Agri Sales Manager</h3>
-            <div class="org-line">Vishakan Biotech Pvt Ltd • Coimbatore</div>
-            <p>Field ops &amp; KPIs</p>
-          </article>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-date"><span>Oct 2025 – Mar 2026</span></div>
-          <div class="timeline-rail" aria-hidden="true"><div class="timeline-dot"></div></div>
-          <article class="card">
-            <small>6 months</small>
-            <h3>Sales &amp; Business Development</h3>
-            <div class="org-line">ARA Green Energy • Tamil Nadu</div>
-            <p>I-REC &amp; GHG verification</p>
-          </article>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-date"><span>Oct 2024 – Sep 2025</span></div>
-          <div class="timeline-rail" aria-hidden="true"><div class="timeline-dot"></div></div>
-          <article class="card">
-            <small>1 year</small>
-            <h3>Retail Sales &amp; Brand Executive</h3>
-            <div class="org-line">Akshayakalpa Organic • Chennai</div>
-            <p>Retail &amp; sustainability audits</p>
-          </article>
-        </div>
-      </div>
-
-      <div class="section-head" style="margin-top:2.5rem;margin-bottom:1.15rem">
-        <div>
-          <small class="kicker">Early training</small>
-          <h3 style="margin:0;font-size:1.35rem">Internships</h3>
-        </div>
-      </div>
-      <div class="grid-2">
-        <article class="card">
-          <small>Internship • 2 months</small>
-          <h3>Pavithran Aseptic Fruit Products Pvt Ltd</h3>
-          <div class="org-line">Paiyur Group • Krishnagiri</div>
-          <p>Aseptic fruit processing</p>
-        </article>
-        <article class="card">
-          <small>Internship</small>
-          <h3>Tropica Seeds Pvt Ltd</h3>
-          <div class="org-line">R&amp;D Division</div>
-          <p>R&amp;D field operations</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="education">
-      <div class="section-head">
-        <div>
-          <small class="kicker">Academic foundation</small>
-          <h2>Education and credentials</h2>
-        </div>
-      </div>
-      <div class="grid-3">
-        <article class="card">
-          <small>Pursuing (2026)</small>
-          <h3>M.Sc. Environmental Science</h3>
-          <p>IGNOU</p>
-        </article>
-        <article class="card">
-          <small>2022 – 2024</small>
-          <h3>MBA, Agri-Business Management</h3>
-          <p>TNAU, Coimbatore</p>
-        </article>
-        <article class="card">
-          <small>2018 – 2022</small>
-          <h3>B.Sc. (Hons) Agriculture</h3>
-          <p>TNAU, Coimbatore</p>
-        </article>
-      </div>
-
-      <div class="grid-2" style="margin-top:1.15rem">
-        <article class="card">
-          <small>Certifications</small>
-          <h3>Data &amp; Digital</h3>
-          <ul>
-            <li>GHG Accounting Masterclass</li>
-            <li>Business Analytics with AI — IITM Pravartak</li>
-            <li>Google Play Store Listing — Google Play Academy</li>
-          </ul>
-        </article>
-        <article class="card">
-          <small>Certifications</small>
-          <h3>Agriculture &amp; Agri-Tech</h3>
-          <ul>
-            <li>AI Applications in Agriculture — ICAR-NAARM</li>
-            <li>Agriculture Machinery Demonstrator — TNSDC</li>
-            <li>Export – Import Management — TNAU</li>
-            <li>Sustainable Logistics &amp; Transportation — Udemy</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <section id="contact">
-      <div class="bottom-grid">
-        <article class="card" id="hobbies">
-          <small class="kicker">Beyond work</small>
-          <h2>Interests, hobbies &amp; languages</h2>
-          <div class="tags" style="margin-top:1rem">
-            <span class="tag">New technology &amp; agri-tech</span>
-            <span class="tag">Computer &amp; system hardware</span>
-            <span class="tag">Studying Python</span>
-            <span class="tag">Cooking</span>
-            <span class="tag">Tamil</span>
-            <span class="tag">English</span>
-          </div>
-          <p style="margin-top:1rem">Deeply interested in learning new technologies, agricultural innovations, and computer &amp; system hardware—more certifications and projects coming soon.</p>
-        </article>
-
-        <div class="contact-card">
+        <div class="hardware-banner reveal">
+          <div class="monogram" aria-label="Vignesh Boopalan monogram">V</div>
           <div>
-            <small class="kicker">Start a conversation</small>
-            <h2>Let’s connect</h2>
-            <p>Happy to talk about sustainability reporting, ESG compliance, data analytics, biological inputs, and agri-business.</p>
+            <h3>Vishakan Biotech Pvt Ltd • Coimbatore</h3>
+            <p>Leading multi-district plant biologicals operations, Power BI KPI reporting, and field team governance across Tamil Nadu and Kerala.</p>
           </div>
-          <div class="contact-links">
-            <a class="btn" href="https://www.linkedin.com/in/vignesh-b-agri/" target="_blank" rel="noopener">Connect on LinkedIn</a>
-            <a class="btn-outline" href="https://www.youtube.com/@DopamineAndDigital" target="_blank" rel="noopener">YouTube: Dopamine and Digital</a>
-            <a class="btn-outline" href="mailto:vig51155@gmail.com">vig51155@gmail.com</a>
-            <button class="btn-outline" id="copy-email" type="button">Copy email</button>
+          <span class="hardware-pill">July 2026 – Present</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 2: Dark Performance / Skills -->
+    <section class="band band-dark" id="skills" data-nav="dark">
+      <div class="container">
+        <div class="split-head reveal">
+          <div>
+            <span class="eyebrow eyebrow-red">Core Stack &amp; Capabilities</span>
+            <h2>Built for data, climate, and field scale.</h2>
+          </div>
+          <div>
+            <p class="split-copy" style="margin-bottom:1.15rem">Filter across analytics, ESG compliance, agri-business operations, and auditing credentials.</p>
+            <nav class="filter-bar" aria-label="Filter skills">
+              <button data-f="all" aria-pressed="true">All</button>
+              <button data-f="tech" aria-pressed="false">Analytics</button>
+              <button data-f="green" aria-pressed="false">Sustainability</button>
+              <button data-f="ops" aria-pressed="false">Operations &amp; Agri</button>
+              <button data-f="digital" aria-pressed="false">Auditing &amp; Digital</button>
+            </nav>
+          </div>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-block reveal" data-d="tech">
+            <span class="eyebrow eyebrow-blue">Data &amp; Automation</span>
+            <h3>Reporting &amp; analytics</h3>
+            <div class="tags">
+              <span class="tag">Power BI dashboards</span>
+              <span class="tag">Advanced Excel (Pivot, VLOOKUP)</span>
+              <span class="tag">Make.com automation</span>
+            </div>
+          </article>
+
+          <article class="skill-block reveal" data-d="green">
+            <span class="eyebrow eyebrow-emerald">Climate &amp; ESG</span>
+            <h3>Sustainability &amp; ESG compliance</h3>
+            <div class="tags">
+              <span class="tag">GHG Protocol (Scope 2 &amp; 3)</span>
+              <span class="tag">SBTi frameworks</span>
+              <span class="tag">I-REC verification (~200 MW)</span>
+              <span class="tag">BRSR, GRI &amp; ESRS awareness</span>
+            </div>
+          </article>
+
+          <article class="skill-block reveal" data-d="ops">
+            <span class="eyebrow eyebrow-red">Field &amp; Market Execution</span>
+            <h3>Operations, leadership &amp; agriculture</h3>
+            <div class="tags">
+              <span class="tag">Market analysis</span>
+              <span class="tag">Demand forecasting</span>
+              <span class="tag">Field team leadership</span>
+              <span class="tag">Multi-district KPI governance</span>
+              <span class="tag">Stakeholder reporting</span>
+            </div>
+          </article>
+
+          <article class="skill-block reveal" data-d="digital">
+            <span class="eyebrow eyebrow-cyan">Standards &amp; Growth</span>
+            <h3>Auditing &amp; digital</h3>
+            <div class="tags">
+              <span class="tag">ISO 19011 &amp; ISO 17065</span>
+              <span class="tag">Rainforest Alliance &amp; NPOP</span>
+              <span class="tag">SEO optimisation</span>
+              <span class="tag">Play Store listing</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 3: Light Selected Work -->
+    <section class="band band-light" id="research" data-nav="light">
+      <div class="container">
+        <div class="split-head reveal">
+          <div>
+            <span class="eyebrow eyebrow-red">Research &amp; Projects</span>
+            <h2>Selected work.</h2>
+          </div>
+          <p class="split-copy">Peer-reviewed research, agri-business market studies, and workflow automation pipelines.</p>
+        </div>
+
+        <div class="work-grid">
+          <article class="work-item reveal">
+            <small>Published research paper, 2025</small>
+            <h3>Agricultural Blockchain Technology for Supply Chain Traceability</h3>
+            <p>Published in <em>Plant Science Today</em> (PST).</p>
+          </article>
+          <article class="work-item reveal">
+            <small>MBA thesis</small>
+            <h3>Market potential of mango puree</h3>
+            <p>Study focused on aseptic fruit products in Krishnagiri District, Tamil Nadu.</p>
+          </article>
+          <article class="work-item reveal">
+            <small>Automation</small>
+            <h3>Agriculture news to LinkedIn posts</h3>
+            <p>A Make.com pipeline that drafts and posts content from news feeds.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 4: Soft Light Career Timeline & Internships -->
+    <section class="band band-soft" id="experience" data-nav="light">
+      <div class="container">
+        <div class="split-head reveal">
+          <div>
+            <span class="eyebrow eyebrow-red">Career</span>
+            <h2>Experience &amp; internships.</h2>
+          </div>
+          <p class="split-copy">Chronological progression across agri-sales operations, renewable energy verification, and sustainable food supply chains.</p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item current reveal">
+            <div class="timeline-date"><span>July 2026 – Present</span></div>
+            <div class="timeline-rail" aria-hidden="true"><div class="timeline-dot"></div></div>
+            <article class="role-card">
+              <small>Current role</small>
+              <h3>Agri Sales Manager</h3>
+              <div class="org-line">Vishakan Biotech Pvt Ltd • Coimbatore</div>
+              <p>Field ops &amp; KPIs</p>
+            </article>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-date"><span>Oct 2025 – Mar 2026</span></div>
+            <div class="timeline-rail" aria-hidden="true"><div class="timeline-dot"></div></div>
+            <article class="role-card">
+              <small>6 months</small>
+              <h3>Sales &amp; Business Development</h3>
+              <div class="org-line">ARA Green Energy • Tamil Nadu</div>
+              <p>I-REC &amp; GHG verification</p>
+            </article>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-date"><span>Oct 2024 – Sep 2025</span></div>
+            <div class="timeline-rail" aria-hidden="true"><div class="timeline-dot"></div></div>
+            <article class="role-card">
+              <small>1 year</small>
+              <h3>Retail Sales &amp; Brand Executive</h3>
+              <div class="org-line">Akshayakalpa Organic • Chennai</div>
+              <p>Retail &amp; sustainability audits</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="internships-wrap reveal">
+          <h3 class="sub-title">Internships</h3>
+          <div class="grid-2">
+            <article class="role-card">
+              <small>Internship • 2 months</small>
+              <h3>Pavithran Aseptic Fruit Products Pvt Ltd</h3>
+              <div class="org-line">Paiyur Group • Krishnagiri</div>
+              <p>Aseptic fruit processing</p>
+            </article>
+            <article class="role-card">
+              <small>Internship</small>
+              <h3>Tropica Seeds Pvt Ltd</h3>
+              <div class="org-line">R&amp;D Division</div>
+              <p>R&amp;D field operations</p>
+            </article>
           </div>
         </div>
       </div>
     </section>
 
-    <footer>
-      <span>Vignesh Boopalan • Sustainability, analytics and agri-business</span>
-      <span>Hosur / Chennai / Coimbatore, Tamil Nadu</span>
-    </footer>
+    <!-- Band 5: Dark Education & Certifications -->
+    <section class="band band-dark" id="education" data-nav="dark">
+      <div class="container">
+        <div class="split-head reveal">
+          <div>
+            <span class="eyebrow eyebrow-emerald">Academic Foundation</span>
+            <h2>Education and credentials.</h2>
+          </div>
+          <p class="split-copy">Agricultural sciences, agri-business management, environmental science, and industry certifications.</p>
+        </div>
+
+        <div class="edu-strip reveal">
+          <article class="edu-item">
+            <small>Pursuing (2026)</small>
+            <h3>M.Sc. Environmental Science</h3>
+            <p>IGNOU</p>
+          </article>
+          <article class="edu-item">
+            <small>2022 – 2024</small>
+            <h3>MBA, Agri-Business Management</h3>
+            <p>TNAU, Coimbatore</p>
+          </article>
+          <article class="edu-item">
+            <small>2018 – 2022</small>
+            <h3>B.Sc. (Hons) Agriculture</h3>
+            <p>TNAU, Coimbatore</p>
+          </article>
+        </div>
+
+        <div class="grid-2">
+          <article class="cert-card reveal">
+            <span class="eyebrow eyebrow-blue">Certifications</span>
+            <h3>Data &amp; Digital</h3>
+            <ul>
+              <li>GHG Accounting Masterclass</li>
+              <li>Business Analytics with AI — IITM Pravartak</li>
+              <li>Google Play Store Listing — Google Play Academy</li>
+            </ul>
+          </article>
+
+          <article class="cert-card reveal">
+            <span class="eyebrow eyebrow-emerald">Certifications</span>
+            <h3>Agriculture &amp; Agri-Tech</h3>
+            <ul>
+              <li>AI Applications in Agriculture — ICAR-NAARM</li>
+              <li>Agriculture Machinery Demonstrator — TNSDC</li>
+              <li>Export – Import Management — TNAU</li>
+              <li>Sustainable Logistics &amp; Transportation — Udemy</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 6: Light Interests & Connect -->
+    <section class="band band-light" id="contact" data-nav="light">
+      <div class="container">
+        <div class="connect-grid">
+          <article class="interest-box reveal" id="hobbies">
+            <span class="eyebrow eyebrow-red">Beyond Work</span>
+            <h3>Interests, hobbies &amp; languages</h3>
+            <div class="tags">
+              <span class="tag">New technology &amp; agri-tech</span>
+              <span class="tag">Computer &amp; system hardware</span>
+              <span class="tag">Studying Python</span>
+              <span class="tag">Cooking</span>
+              <span class="tag">Tamil</span>
+              <span class="tag">English</span>
+            </div>
+            <p>Deeply interested in learning new technologies, agricultural innovations, and computer &amp; system hardware—more certifications and projects coming soon.</p>
+          </article>
+
+          <div class="connect-box reveal">
+            <div>
+              <span class="eyebrow eyebrow-red">Start a Conversation</span>
+              <h2 style="font-size:clamp(1.75rem,3vw,2.4rem)">Let’s connect.</h2>
+              <p>Happy to talk about sustainability reporting, ESG compliance, data analytics, biological inputs, and agri-business.</p>
+            </div>
+            <div class="contact-links">
+              <a class="btn-primary" href="https://www.linkedin.com/in/vignesh-b-agri/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+              <a class="btn-ghost" href="https://www.youtube.com/@DopamineAndDigital" target="_blank" rel="noopener">YouTube: Dopamine and Digital</a>
+              <a class="btn-ghost" href="mailto:vig51155@gmail.com">vig51155@gmail.com</a>
+              <button class="btn-ghost" id="copy-email" type="button">Copy email</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
+  <footer>
+    <div class="container footer-inner">
+      <span>Vignesh Boopalan • Sustainability, analytics and agri-business</span>
+      <span>Hosur / Chennai / Coimbatore, Tamil Nadu</span>
+    </div>
+  </footer>
+
   <script>
+    // Skills filter
     const buttons = document.querySelectorAll('.filter-bar button');
     buttons.forEach(btn => {
       btn.onclick = () => {
@@ -842,19 +1064,7 @@
       };
     });
 
-    const themeBtn = document.getElementById('theme-toggle');
-    const root = document.documentElement;
-    const syncThemeLabel = () => {
-      const current = root.getAttribute('data-theme') || 'dark';
-      themeBtn.textContent = current === 'dark' ? 'Light mode' : 'Dark mode';
-    };
-    themeBtn.onclick = () => {
-      const current = root.getAttribute('data-theme') || 'dark';
-      root.setAttribute('data-theme', current === 'dark' ? 'light' : 'dark');
-      syncThemeLabel();
-    };
-    syncThemeLabel();
-
+    // Copy email
     const copyBtn = document.getElementById('copy-email');
     copyBtn.onclick = async () => {
       try {
@@ -865,6 +1075,39 @@
         copyBtn.textContent = 'vig51155@gmail.com';
       }
     };
+
+    // Adaptive sticky sub-nav (switches light/dark based on visible band)
+    const subnav = document.getElementById('subnav');
+    const navSections = document.querySelectorAll('section[data-nav]');
+    const updateSubnavTheme = () => {
+      const y = 70;
+      let mode = 'light';
+      navSections.forEach(sec => {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= y && rect.bottom > y) {
+          mode = sec.dataset.nav;
+        }
+      });
+      subnav.classList.toggle('is-dark', mode === 'dark');
+    };
+    window.addEventListener('scroll', updateSubnavTheme, { passive: true });
+    updateSubnavTheme();
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      reveals.forEach(el => io.observe(el));
+    } else {
+      reveals.forEach(el => el.classList.add('in'));
+    }
   </script>
 </body>
 </html>
