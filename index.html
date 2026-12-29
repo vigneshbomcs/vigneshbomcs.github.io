@@ -13,6 +13,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
 <style>
   :root {
     --bg: #070709;
@@ -1333,62 +1341,24 @@
             <div class="hover-elaborate">Leading an 8-member field team across 6 districts in TN &amp; Kerala with Power BI &amp; Excel KPI dashboards for plant biologicals &amp; crop yield.</div>
           </article>
 
-          <!-- Center Living Plant SVG Spine -->
+          <!-- Center Living 3D WebGL Plant Spine -->
           <div class="plant-stem-col" aria-hidden="true">
-            <svg viewBox="0 0 240 540" fill="none">
-              <defs>
-                <linearGradient id="stemGrad" x1="120" y1="520" x2="120" y2="30" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#ff4d1c"/>
-                  <stop offset="35%" stop-color="#10b981"/>
-                  <stop offset="100%" stop-color="#6ee7b7"/>
-                </linearGradient>
-                <radialGradient id="rayGlow" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#ff4d1c" stop-opacity="0.55"/>
-                  <stop offset="100%" stop-color="#ff4d1c" stop-opacity="0"/>
-                </radialGradient>
-              </defs>
+            <canvas id="plant-3d-canvas" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;border-radius:1rem;"></canvas>
+            <svg viewBox="0 0 240 540" fill="none" style="position:relative;z-index:1;pointer-events:none;">
+              <!-- Top Canopy Connector -> Vishakan Biotech -->
+              <path class="plant-branch-path" d="M120 82 C86 80, 44 78, 4 78" stroke="#6ee7b7" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="120" cy="82" r="5" fill="#6ee7b7"/>
+              <circle cx="4" cy="78" r="4" fill="#6ee7b7"/>
 
-              <!-- Main Living Stem growing from Seed (bottom) to Canopy (top) -->
-              <path class="plant-branch-path" d="M120 515 C114 430, 128 340, 120 265 C112 190, 126 115, 120 55" stroke="url(#stemGrad)" stroke-width="5" stroke-linecap="round"/>
-
-              <!-- Bottom: Seed & Roots + Branch Left to Akshayakalpa Organic -->
-              <path class="plant-branch-path" d="M120 465 C92 465, 45 458, 4 445" stroke="#34d399" stroke-width="2.5" stroke-linecap="round"/>
-              <path class="plant-branch-path" d="M120 508 C100 520, 86 530, 74 536 M120 508 C120 524, 120 532, 120 538 M120 508 C140 520, 154 530, 166 536" stroke="#ff4d1c" stroke-width="2" stroke-linecap="round"/>
-              <!-- Sprout Cotyledon Leaves -->
-              <path d="M120 462 C136 444, 158 442, 166 452 C154 464, 134 468, 120 462 Z" fill="#10b981"/>
-              <path d="M120 450 C102 432, 82 434, 76 444 C88 456, 106 458, 120 450 Z" fill="#34d399"/>
-              <ellipse cx="120" cy="505" rx="11" ry="15" fill="#ff4d1c"/>
-              <circle cx="4" cy="445" r="4" fill="#34d399"/>
-
-              <!-- Middle: Radiating Solar / Carbon Credit Rays + Branch Right to ARA Green Energy -->
-              <circle class="plant-ray" cx="120" cy="265" r="56" fill="url(#rayGlow)"/>
-              <g class="plant-ray" stroke="#ff4d1c" stroke-width="1.8" stroke-linecap="round">
-                <line x1="120" y1="265" x2="178" y2="225"/>
-                <line x1="120" y1="265" x2="195" y2="265"/>
-                <line x1="120" y1="265" x2="178" y2="305"/>
-                <line x1="120" y1="265" x2="64" y2="228"/>
-                <line x1="120" y1="265" x2="56" y2="265"/>
-                <line x1="120" y1="265" x2="66" y2="302"/>
-              </g>
+              <!-- Middle Rays Connector -> ARA Green Energy -->
               <path class="plant-branch-path" d="M120 265 C155 265, 195 265, 236 265" stroke="#ff4d1c" stroke-width="2.5" stroke-linecap="round"/>
-              <circle cx="120" cy="265" r="7" fill="#ff4d1c" stroke="#fff" stroke-width="2"/>
+              <circle cx="120" cy="265" r="6" fill="#ff4d1c" stroke="#fff" stroke-width="1.5"/>
               <circle cx="236" cy="265" r="4" fill="#ff4d1c"/>
 
-              <!-- Top: Fruiting Canopy (Fruits & Vegetables) + Branch Left to Vishakan Biotech -->
-              <path class="plant-branch-path" d="M120 92 C86 88, 44 82, 4 78" stroke="#6ee7b7" stroke-width="2.5" stroke-linecap="round"/>
-              <!-- Canopy Leaves -->
-              <path d="M120 55 C142 28, 174 30, 184 48 C166 66, 138 68, 120 55 Z" fill="#10b981"/>
-              <path d="M120 62 C95 34, 62 36, 52 54 C70 72, 98 74, 120 62 Z" fill="#34d399"/>
-              <path d="M120 98 C144 82, 168 88, 174 102 C156 114, 134 112, 120 98 Z" fill="#059669"/>
-              <!-- Fruits & Vegetables on the Canopy (Tomato, Mango, Bell Pepper) -->
-              <!-- Red Tomato -->
-              <circle cx="92" cy="78" r="11" fill="#ef4444"/>
-              <path d="M88 67 L92 71 L96 67" stroke="#34d399" stroke-width="2" fill="none"/>
-              <!-- Golden Mango -->
-              <ellipse cx="148" cy="76" rx="10" ry="13" transform="rotate(-18 148 76)" fill="#f59e0b"/>
-              <!-- Green/Orange Pepper -->
-              <rect x="110" y="96" width="16" height="19" rx="7" fill="#22c55e"/>
-              <circle cx="4" cy="78" r="4" fill="#6ee7b7"/>
+              <!-- Base Sprout Connector -> Akshayakalpa Organic -->
+              <path class="plant-branch-path" d="M120 455 C92 455, 45 450, 4 445" stroke="#34d399" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="120" cy="455" r="5" fill="#34d399"/>
+              <circle cx="4" cy="445" r="4" fill="#34d399"/>
             </svg>
           </div>
 
@@ -2075,6 +2045,373 @@
         copyBtn.textContent = 'vig51155@gmail.com';
       }
     };
+  </script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+    import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+
+    const canvas3d = document.getElementById('plant-3d-canvas');
+    if (canvas3d) {
+      try {
+        const scene = new THREE.Scene();
+        const rect = canvas3d.parentElement.getBoundingClientRect();
+        const width = Math.max(220, rect.width || 240);
+        const height = Math.max(480, rect.height || 540);
+
+        const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 60);
+        camera.position.set(0, 1.2, 7.6);
+
+        const renderer = new THREE.WebGLRenderer({ canvas: canvas3d, alpha: true, antialias: true, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(width, height, false);
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.18;
+
+        // Procedural Textures
+        const createBarkTexture = () => {
+          const c = document.createElement('canvas');
+          c.width = 256; c.height = 256;
+          const x = c.getContext('2d');
+          x.fillStyle = '#0e523a';
+          x.fillRect(0, 0, 256, 256);
+          for (let i = 0; i < 160; i++) {
+            x.strokeStyle = i % 2 ? 'rgba(110, 231, 183, 0.22)' : 'rgba(5, 46, 30, 0.55)';
+            x.lineWidth = 1 + Math.random() * 2.5;
+            x.beginPath();
+            const sx = Math.random() * 256;
+            x.moveTo(sx, 0);
+            x.bezierCurveTo(sx + (Math.random() - 0.5) * 20, 85, sx + (Math.random() - 0.5) * 20, 170, sx, 256);
+            x.stroke();
+          }
+          const tex = new THREE.CanvasTexture(c);
+          tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+          tex.repeat.set(2, 6);
+          return tex;
+        };
+
+        const createLeafTexture = () => {
+          const c = document.createElement('canvas');
+          c.width = 128; c.height = 128;
+          const x = c.getContext('2d');
+          const g = x.createLinearGradient(0, 0, 128, 128);
+          g.addColorStop(0, '#059669');
+          g.addColorStop(0.55, '#34d399');
+          g.addColorStop(1, '#a7f3d0');
+          x.fillStyle = g;
+          x.fillRect(0, 0, 128, 128);
+          x.strokeStyle = 'rgba(255,255,255,0.35)';
+          x.lineWidth = 2;
+          x.beginPath();
+          x.moveTo(0, 64); x.lineTo(128, 64);
+          for (let i = 20; i < 110; i += 18) {
+            x.moveTo(i, 64); x.lineTo(i + 14, 34);
+            x.moveTo(i, 64); x.lineTo(i + 14, 94);
+          }
+          x.stroke();
+          return new THREE.CanvasTexture(c);
+        };
+
+        const createSoilTexture = () => {
+          const c = document.createElement('canvas');
+          c.width = 256; c.height = 256;
+          const x = c.getContext('2d');
+          x.fillStyle = '#09090d';
+          x.fillRect(0, 0, 256, 256);
+          for (let i = 0; i < 420; i++) {
+            x.fillStyle = i % 5 === 0 ? 'rgba(255, 77, 28, 0.25)' : 'rgba(52, 211, 153, 0.14)';
+            x.fillRect(Math.random() * 256, Math.random() * 256, 2, 2);
+          }
+          return new THREE.CanvasTexture(c);
+        };
+
+        const barkTex = createBarkTexture();
+        const leafTex = createLeafTexture();
+        const soilTex = createSoilTexture();
+
+        // Lights & Real-time Shadow Mapping
+        scene.add(new THREE.AmbientLight(0x9be7c4, 0.65));
+
+        const keyLight = new THREE.DirectionalLight(0xfff1e0, 2.4);
+        keyLight.position.set(3.2, 5.5, 4.2);
+        keyLight.castShadow = true;
+        keyLight.shadow.mapSize.set(1024, 1024);
+        keyLight.shadow.camera.near = 0.5;
+        keyLight.shadow.camera.far = 18;
+        keyLight.shadow.camera.left = -3.5;
+        keyLight.shadow.camera.right = 3.5;
+        keyLight.shadow.camera.top = 4.5;
+        keyLight.shadow.camera.bottom = -3.5;
+        keyLight.shadow.bias = -0.0005;
+        scene.add(keyLight);
+
+        const rayLight = new THREE.PointLight(0xff4d1c, 3.2, 6.5);
+        rayLight.position.set(0, 0.15, 0.6);
+        scene.add(rayLight);
+
+        const canopyLight = new THREE.PointLight(0x34d399, 2.5, 6);
+        canopyLight.position.set(0, 2.3, 1.2);
+        scene.add(canopyLight);
+
+        // Shadow-receiving Ground Disc
+        const ground = new THREE.Mesh(
+          new THREE.CircleGeometry(2.6, 40),
+          new THREE.MeshStandardMaterial({ map: soilTex, roughness: 0.92, metalness: 0.08 })
+        );
+        ground.rotation.x = -Math.PI / 2;
+        ground.position.y = -2.35;
+        ground.receiveShadow = true;
+        scene.add(ground);
+
+        const plantGroup = new THREE.Group();
+        scene.add(plantGroup);
+
+        // Curved Organic Stem (Procedural Bark Texture + Shadow Caster)
+        const stemCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(0, -2.2, 0),
+          new THREE.Vector3(-0.08, -1.1, 0.06),
+          new THREE.Vector3(0.06, 0.1, -0.04),
+          new THREE.Vector3(-0.05, 1.3, 0.05),
+          new THREE.Vector3(0, 2.35, 0)
+        ]);
+        const stemGeo = new THREE.TubeGeometry(stemCurve, 44, 0.085, 12, false);
+        const stemMat = new THREE.MeshStandardMaterial({
+          map: barkTex,
+          bumpMap: barkTex,
+          bumpScale: 0.04,
+          roughness: 0.55,
+          metalness: 0.1,
+          emissive: 0x064e3b,
+          emissiveIntensity: 0.35
+        });
+        const stemMesh = new THREE.Mesh(stemGeo, stemMat);
+        stemMesh.castShadow = true;
+        stemMesh.receiveShadow = true;
+        plantGroup.add(stemMesh);
+
+        // Emissive Split Seed at Base (Akshayakalpa Stage)
+        const seedMat = new THREE.MeshStandardMaterial({
+          color: 0xff4d1c,
+          emissive: 0xff4d1c,
+          emissiveIntensity: 1.45,
+          roughness: 0.35,
+          metalness: 0.25
+        });
+        const seedL = new THREE.Mesh(new THREE.SphereGeometry(0.18, 20, 16), seedMat);
+        seedL.scale.set(0.85, 1.35, 0.75);
+        seedL.position.set(-0.09, -2.1, 0);
+        seedL.rotation.z = 0.22;
+        seedL.castShadow = true;
+        const seedR = seedL.clone();
+        seedR.position.set(0.09, -2.1, 0);
+        seedR.rotation.z = -0.22;
+        plantGroup.add(seedL, seedR);
+
+        // GPU Instancing 1: 56 Instanced 3D Botanical Leaves
+        const leafCount = 56;
+        const leafGeo = new THREE.PlaneGeometry(0.42, 0.22, 4, 2);
+        const posAttr = leafGeo.attributes.position;
+        for (let i = 0; i < posAttr.count; i++) {
+          const px = posAttr.getX(i);
+          const py = posAttr.getY(i);
+          posAttr.setZ(i, Math.sin((px + 0.21) * Math.PI * 2.2) * 0.06 - Math.abs(py) * 0.25);
+        }
+        leafGeo.computeVertexNormals();
+        const leafMat = new THREE.MeshStandardMaterial({
+          map: leafTex,
+          side: THREE.DoubleSide,
+          roughness: 0.42,
+          metalness: 0.08,
+          emissive: 0x10b981,
+          emissiveIntensity: 0.28
+        });
+        const leafInst = new THREE.InstancedMesh(leafGeo, leafMat, leafCount);
+        leafInst.castShadow = true;
+        leafInst.receiveShadow = true;
+        const dummy = new THREE.Object3D();
+        const leafMeta = [];
+        for (let i = 0; i < leafCount; i++) {
+          const t = i / (leafCount - 1);
+          const pt = stemCurve.getPoint(0.14 + t * 0.84);
+          const angle = i * 2.39996; // Golden angle phyllotaxis
+          const radius = 0.14 + (t > 0.72 ? 0.35 : 0.18);
+          const scale = t > 0.72 ? 1.15 : 0.65 + t * 0.55;
+          leafMeta.push({ pt, angle, radius, scale, phase: i * 0.4 });
+          dummy.position.set(pt.x + Math.cos(angle) * radius * 0.5, pt.y, pt.z + Math.sin(angle) * radius * 0.5);
+          dummy.rotation.set(0.35, -angle, 0.25);
+          dummy.scale.setScalar(scale);
+          dummy.updateMatrix();
+          leafInst.setMatrixAt(i, dummy.matrix);
+        }
+        leafInst.instanceMatrix.needsUpdate = true;
+        plantGroup.add(leafInst);
+
+        // GPU Instancing 2: 24 Emissive Solar / Carbon Credit Ray Shards (ARA Green Energy Stage)
+        const rayCount = 24;
+        const rayGeo = new THREE.ConeGeometry(0.032, 0.85, 6);
+        const rayMat = new THREE.MeshStandardMaterial({
+          color: 0xff6b2b,
+          emissive: 0xff4d1c,
+          emissiveIntensity: 2.1,
+          roughness: 0.2,
+          metalness: 0.4
+        });
+        const rayInst = new THREE.InstancedMesh(rayGeo, rayMat, rayCount);
+        const rayMeta = [];
+        for (let i = 0; i < rayCount; i++) {
+          const theta = (i / rayCount) * Math.PI * 2;
+          const tilt = ((i % 3) - 1) * 0.42;
+          rayMeta.push({ theta, tilt });
+          dummy.position.set(Math.cos(theta) * 0.46, 0.12 + tilt * 0.35, Math.sin(theta) * 0.46);
+          dummy.rotation.set(0, -theta, -Math.PI / 2 + tilt);
+          dummy.scale.set(1, 0.75 + (i % 3) * 0.28, 1);
+          dummy.updateMatrix();
+          rayInst.setMatrixAt(i, dummy.matrix);
+        }
+        rayInst.instanceMatrix.needsUpdate = true;
+        plantGroup.add(rayInst);
+
+        // Emissive Fruits & Vegetables at Top Canopy (Vishakan Biotech Stage)
+        const tomato = new THREE.Mesh(
+          new THREE.SphereGeometry(0.2, 20, 16),
+          new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0x991b1b, emissiveIntensity: 0.7, roughness: 0.25 })
+        );
+        tomato.position.set(-0.36, 2.02, 0.22);
+        tomato.castShadow = true;
+
+        const mango = new THREE.Mesh(
+          new THREE.SphereGeometry(0.18, 20, 16),
+          new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xb45309, emissiveIntensity: 0.75, roughness: 0.3 })
+        );
+        mango.scale.set(0.85, 1.32, 0.85);
+        mango.rotation.z = -0.35;
+        mango.position.set(0.36, 2.08, 0.18);
+        mango.castShadow = true;
+
+        const pepper = new THREE.Mesh(
+          new THREE.CapsuleGeometry(0.12, 0.18, 8, 14),
+          new THREE.MeshStandardMaterial({ color: 0x22c55e, emissive: 0x15803d, emissiveIntensity: 0.65, roughness: 0.28 })
+        );
+        pepper.position.set(0.04, 1.82, 0.34);
+        pepper.castShadow = true;
+        plantGroup.add(tomato, mango, pepper);
+
+        // GPU Instancing 3: 120 Bioluminescent Spores / Data Motes
+        const sporeCount = 120;
+        const sporeGeo = new THREE.SphereGeometry(0.025, 8, 8);
+        const sporeMat = new THREE.MeshBasicMaterial({ color: 0x6ee7b7 });
+        const sporeInst = new THREE.InstancedMesh(sporeGeo, sporeMat, sporeCount);
+        const sporeMeta = Array.from({ length: sporeCount }, (_, i) => ({
+          a: Math.random() * Math.PI * 2,
+          r: 0.35 + Math.random() * 1.15,
+          y: -2.1 + Math.random() * 4.6,
+          s: (0.004 + Math.random() * 0.009) * (i % 2 ? 1 : -1)
+        }));
+        plantGroup.add(sporeInst);
+
+        // Depth-of-Field Post-Processing (BokehPass)
+        let composer = null;
+        let bokehPass = null;
+        try {
+          composer = new EffectComposer(renderer);
+          composer.addPass(new RenderPass(scene, camera));
+          bokehPass = new BokehPass(scene, camera, {
+            focus: 7.5,
+            aperture: 0.00018,
+            maxblur: 0.009
+          });
+          composer.addPass(bokehPass);
+        } catch {
+          composer = null;
+        }
+
+        // Scroll-driven Depth-of-Field + Camera Focus
+        const expSection = document.getElementById('experience');
+        let targetCamY = 0.2;
+        let targetFocus = 7.5;
+        const updateDofOnScroll = () => {
+          if (!expSection) return;
+          const r = expSection.getBoundingClientRect();
+          const prog = Math.min(1, Math.max(0, (window.innerHeight * 0.65 - r.top) / Math.max(1, r.height)));
+          targetCamY = -0.8 + prog * 1.8;
+          targetFocus = 7.1 + Math.sin(prog * Math.PI) * 1.1;
+          if (bokehPass) {
+            bokehPass.uniforms['aperture'].value = 0.00014 + Math.abs(Math.sin(prog * Math.PI)) * 0.00018;
+          }
+        };
+        window.addEventListener('scroll', updateDofOnScroll, { passive: true });
+        updateDofOnScroll();
+
+        window.addEventListener('resize', () => {
+          const r2 = canvas3d.parentElement.getBoundingClientRect();
+          const w2 = Math.max(220, r2.width || 240);
+          const h2 = Math.max(480, r2.height || 540);
+          camera.aspect = w2 / h2;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w2, h2, false);
+          if (composer) composer.setSize(w2, h2);
+        });
+
+        let time = 0;
+        const animate3D = () => {
+          time += 0.016;
+          plantGroup.rotation.y = Math.sin(time * 0.45) * 0.28;
+          camera.position.y += (targetCamY - camera.position.y) * 0.06;
+          camera.lookAt(0, camera.position.y * 0.55, 0);
+
+          if (bokehPass) {
+            bokehPass.uniforms['focus'].value += (targetFocus - bokehPass.uniforms['focus'].value) * 0.08;
+          }
+
+          // Animate instanced leaves sway
+          for (let i = 0; i < leafCount; i++) {
+            const m = leafMeta[i];
+            const sway = Math.sin(time * 1.6 + m.phase) * 0.08;
+            dummy.position.set(m.pt.x + Math.cos(m.angle) * m.radius * 0.5, m.pt.y, m.pt.z + Math.sin(m.angle) * m.radius * 0.5);
+            dummy.rotation.set(0.35 + sway, -m.angle, 0.25 + sway * 0.5);
+            dummy.scale.setScalar(m.scale);
+            dummy.updateMatrix();
+            leafInst.setMatrixAt(i, dummy.matrix);
+          }
+          leafInst.instanceMatrix.needsUpdate = true;
+
+          // Animate instanced solar/carbon rays pulse
+          const pulse = 0.88 + Math.sin(time * 2.4) * 0.22;
+          for (let i = 0; i < rayCount; i++) {
+            const rm = rayMeta[i];
+            const ang = rm.theta + time * 0.25;
+            dummy.position.set(Math.cos(ang) * 0.46, 0.12 + rm.tilt * 0.35, Math.sin(ang) * 0.46);
+            dummy.rotation.set(0, -ang, -Math.PI / 2 + rm.tilt);
+            dummy.scale.set(1, pulse * (0.75 + (i % 3) * 0.25), 1);
+            dummy.updateMatrix();
+            rayInst.setMatrixAt(i, dummy.matrix);
+          }
+          rayInst.instanceMatrix.needsUpdate = true;
+
+          // Animate instanced spores
+          for (let i = 0; i < sporeCount; i++) {
+            const sm = sporeMeta[i];
+            sm.a += sm.s;
+            dummy.position.set(Math.cos(sm.a) * sm.r, sm.y + Math.sin(time + i) * 0.08, Math.sin(sm.a) * sm.r);
+            dummy.rotation.set(0, 0, 0);
+            dummy.scale.setScalar(1);
+            dummy.updateMatrix();
+            sporeInst.setMatrixAt(i, dummy.matrix);
+          }
+          sporeInst.instanceMatrix.needsUpdate = true;
+
+          if (composer) composer.render();
+          else renderer.render(scene, camera);
+          requestAnimationFrame(animate3D);
+        };
+        animate3D();
+      } catch (err) {
+        console.warn('WebGL 3D plant fallback active:', err);
+      }
+    }
   </script>
 </body>
 </html>
