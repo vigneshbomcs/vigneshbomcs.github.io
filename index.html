@@ -403,10 +403,40 @@
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: autoZoomPan 14s ease-in-out infinite alternate;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   }
+  .rollup-card:nth-child(2) .rollup-media img { animation-delay: -4s; }
+  .rollup-card:nth-child(3) .rollup-media img { animation-delay: -8s; }
   .rollup-card:hover .rollup-media img {
-    transform: scale(1.08);
+    animation-play-state: paused;
+    transform: scale(1.22);
+  }
+  @keyframes autoZoomPan {
+    0% { transform: scale(1) translate3d(0, 0, 0); }
+    100% { transform: scale(1.16) translate3d(-1.5%, -1.5%, 0); }
+  }
+  .rollup-spotlight {
+    position: absolute;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    background: rgba(7, 7, 9, 0.84);
+    border: 1px solid rgba(255, 77, 28, 0.45);
+    backdrop-filter: blur(10px);
+    border-radius: 0.6rem;
+    padding: 0.5rem 0.75rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: #f5f5f7;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.28s ease, transform 0.28s ease;
+    pointer-events: none;
+  }
+  .rollup-card:hover .rollup-spotlight {
+    opacity: 1;
+    transform: translateY(0);
   }
   .rollup-body {
     padding: 1.25rem 1.4rem 1.45rem;
@@ -423,6 +453,33 @@
     margin: 0;
     color: var(--mute);
     font-size: 0.9rem;
+  }
+
+  /* Hover-elaborate drawer for Experience rows */
+  .hover-elaborate {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, opacity 0.25s ease, margin-top 0.25s ease;
+    font-size: 0.86rem;
+    color: #c8c8d4;
+    border-left: 2px solid var(--acc);
+    padding-left: 0.65rem;
+  }
+  .track-row:hover .hover-elaborate,
+  .track-row:focus-within .hover-elaborate {
+    max-height: 5.5rem;
+    opacity: 1;
+    margin-top: 0.55rem;
+  }
+
+  /* Scroll-triggered typing text */
+  .scroll-type {
+    font-family: var(--mono);
+    font-size: 0.84rem;
+    color: var(--mute);
+    min-height: 1.4em;
+    margin: 0.4rem 0 0;
   }
 
   /* Sections */
@@ -895,12 +952,14 @@
           <div>
             <span class="mono-kicker">Visual Showcase</span>
             <h2 class="display">Field, Climate &amp; <span class="acc">Hardware.</span></h2>
+            <p class="scroll-type" data-type="// Auto-zooming visual pillars — hover any card to inspect details"></p>
           </div>
         </div>
         <div class="rollup-grid">
           <article class="rollup-card">
             <div class="rollup-media">
               <img src="assets/hero-agritech.jpg" alt="Precision agriculture and solar field operations">
+              <div class="rollup-spotlight">Terraced precision crops • Solar grid • Data telemetry</div>
             </div>
             <div class="rollup-body">
               <span class="mono-kicker">01 // The Field</span>
@@ -912,6 +971,7 @@
           <article class="rollup-card">
             <div class="rollup-media">
               <img src="assets/art-sustainability.jpg" alt="3D solar and sustainability art">
+              <div class="rollup-spotlight">Solar array • Carbon-neutral ring • ~200 MW I-REC</div>
             </div>
             <div class="rollup-body">
               <span class="mono-kicker">02 // The Climate</span>
@@ -923,6 +983,7 @@
           <article class="rollup-card">
             <div class="rollup-media">
               <img src="assets/art-hardware.jpg" alt="3D computer and system hardware processor art">
+              <div class="rollup-spotlight">Custom silicon • Fiery-orange circuits • Hardware &amp; AI</div>
             </div>
             <div class="rollup-body">
               <span class="mono-kicker">03 // The Hardware</span>
@@ -941,6 +1002,7 @@
           <div>
             <span class="mono-kicker">Selected Work</span>
             <h2 class="display">Work That <span class="acc">Ships.</span></h2>
+            <p class="scroll-type" data-type="// Peer-reviewed research, MBA market study, and automation pipelines"></p>
           </div>
         </div>
         <div class="work-grid">
@@ -1022,33 +1084,37 @@
             <span class="mono-kicker">Track Record</span>
             <h2 class="display">Built Fast.<br>Verified <span class="acc">Real.</span></h2>
             <span class="big-num">2+ YRS.</span>
+            <p class="scroll-type" data-type="// Move cursor over any role to view full scope"></p>
           </div>
 
           <div>
             <div class="track-list">
-              <article class="track-row current">
+              <article class="track-row current" tabindex="0">
                 <div>
                   <h3>Agri Sales Manager</h3>
                   <div class="track-org">Vishakan Biotech Pvt Ltd • Coimbatore</div>
                   <p class="track-desc">Field ops &amp; KPIs</p>
+                  <div class="hover-elaborate">Leading an 8-member field team across 6 districts in TN &amp; Kerala with Power BI &amp; Excel KPI dashboards.</div>
                 </div>
                 <span class="track-date">July 2026 – Present</span>
               </article>
 
-              <article class="track-row">
+              <article class="track-row" tabindex="0">
                 <div>
                   <h3>Sales &amp; Business Development</h3>
                   <div class="track-org">ARA Green Energy • Tamil Nadu</div>
                   <p class="track-desc">I-REC &amp; GHG verification</p>
+                  <div class="hover-elaborate">End-to-end ~200 MW I-REC registration, 100 kW solar onboarding, and GHG Protocol Scope 2 &amp; SBTi audit dossiers.</div>
                 </div>
                 <span class="track-date">Oct 2025 – Mar 2026</span>
               </article>
 
-              <article class="track-row">
+              <article class="track-row" tabindex="0">
                 <div>
                   <h3>Retail Sales &amp; Brand Executive</h3>
                   <div class="track-org">Akshayakalpa Organic • Chennai</div>
                   <p class="track-desc">Retail &amp; sustainability audits</p>
+                  <div class="hover-elaborate">Zero-chemical supply chain compliance audits across retail outlets and sustainability outreach across 12 institutions.</div>
                 </div>
                 <span class="track-date">Oct 2024 – Sep 2025</span>
               </article>
@@ -1421,6 +1487,33 @@
         card.style.transform = '';
       });
     });
+
+    // Scroll-triggered typing for section narratives
+    const scrollTypes = document.querySelectorAll('.scroll-type');
+    const typeOnScroll = (el) => {
+      if (el.dataset.typed) return;
+      el.dataset.typed = '1';
+      const text = el.dataset.type || '';
+      let i = 0;
+      const t = setInterval(() => {
+        i += 1;
+        el.textContent = text.slice(0, i);
+        if (i >= text.length) clearInterval(t);
+      }, 18);
+    };
+    if ('IntersectionObserver' in window) {
+      const sio = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            typeOnScroll(entry.target);
+            sio.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.2 });
+      scrollTypes.forEach(el => sio.observe(el));
+    } else {
+      scrollTypes.forEach(el => { el.textContent = el.dataset.type || ''; });
+    }
 
     // Copy email
     const copyBtn = document.getElementById('copy-email');
