@@ -9,28 +9,25 @@
 <meta property="og:type" content="website">
 <meta name="claude:search" content="Personal portfolio page for Vignesh Boopalan covering his work in agricultural sales operations, sustainability reporting, data analytics, research, projects and education.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23eb0028'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='system-ui,sans-serif' font-size='34' font-weight='800' fill='%23ffffff'%3EV%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23ff4d1c'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='system-ui,sans-serif' font-size='34' font-weight='800' fill='%23ffffff'%3EV%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --red: #eb0028;
-    --red-hover: #c90022;
-    --emerald: #10b981;
-    --blue: #3b82f6;
-    --cyan: #06b6d4;
-    --light-bg: #ffffff;
-    --light-soft: #f6f7f9;
-    --light-ink: #111315;
-    --light-mute: #5a626a;
-    --light-line: #e4e7ec;
-    --dark-bg: #000000;
-    --dark-surface: #0b0e11;
-    --dark-surface-2: #12161b;
-    --dark-ink: #ffffff;
-    --dark-mute: #9ca3af;
-    --dark-line: #1f242c;
+    --bg: #070709;
+    --surface: #0e0e12;
+    --surface-2: #14141a;
+    --ink: #f5f5f7;
+    --mute: #8e8e9a;
+    --acc: #ff4d1c;
+    --acc-soft: rgba(255, 77, 28, 0.14);
+    --green: #34d399;
+    --line: #1f1f27;
+    --line-strong: #2d2d38;
+    --display: "Bebas Neue", system-ui, sans-serif;
+    --sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
   }
 
   * { box-sizing: border-box; }
@@ -39,9 +36,16 @@
     margin: 0;
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
-    background: var(--dark-bg);
-    color: var(--dark-ink);
-    font: 1rem/1.65 "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    background-image:
+      radial-gradient(ellipse 65% 40% at 50% -10%, rgba(255, 77, 28, 0.12), transparent 65%),
+      linear-gradient(to bottom, rgba(255,255,255,0.015) 1px, transparent 1px),
+      linear-gradient(to right, rgba(255,255,255,0.015) 1px, transparent 1px);
+    background-size: 100% 100%, 48px 48px, 48px 48px;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 1rem;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
@@ -50,635 +54,510 @@
 
   .container {
     width: 100%;
-    max-width: 74rem;
+    max-width: 76rem;
     margin: 0 auto;
-    padding: 0 clamp(1.25rem, 3.5vw, 2.75rem);
+    padding: 0 clamp(1.25rem, 3.5vw, 2.5rem);
   }
 
-  /* Adaptive Sticky Sub-Nav (OnePlus 7 style) */
-  .subnav {
+  /* Floating Pill Navigation (Reel + Wall of Portfolios) */
+  .nav-wrap {
     position: sticky;
-    top: 0;
+    top: 1rem;
     z-index: 40;
-    height: 3.75rem;
     display: flex;
-    align-items: center;
-    background: rgba(255, 255, 255, 0.92);
-    color: var(--light-ink);
-    border-bottom: 1px solid var(--light-line);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    justify-content: center;
+    padding: 0 1rem;
+    pointer-events: none;
   }
-  .subnav.is-dark {
-    background: rgba(0, 0, 0, 0.88);
-    color: var(--dark-ink);
-    border-bottom-color: var(--dark-line);
-  }
-  .subnav-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    width: 100%;
-  }
-  .brand {
+  .pill-nav {
+    pointer-events: auto;
     display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
-    font-weight: 700;
-    font-size: 1.05rem;
-    letter-spacing: -0.02em;
-    text-decoration: none;
-    flex-shrink: 0;
-  }
-  .brand-dot {
-    width: 0.55rem;
-    height: 0.55rem;
-    border-radius: 50%;
-    background: var(--red);
-    box-shadow: 0 0 0 4px rgba(235, 0, 40, 0.16);
-  }
-  .nav-right {
-    display: flex;
-    align-items: center;
-    gap: 1.25rem;
-  }
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 1.25rem;
+    gap: 0.35rem;
+    background: rgba(14, 14, 18, 0.86);
+    border: 1px solid var(--line-strong);
+    border-radius: 99px;
+    padding: 0.35rem 0.5rem;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.75);
+    max-width: 100%;
     overflow-x: auto;
     scrollbar-width: none;
   }
-  .nav-links::-webkit-scrollbar { display: none; }
-  .nav-links a {
-    text-decoration: none;
-    font-size: 0.88rem;
-    font-weight: 600;
-    opacity: 0.72;
-    white-space: nowrap;
-    transition: opacity 0.2s, color 0.2s;
-  }
-  .nav-links a:hover { opacity: 1; }
-  .nav-cta {
-    background: var(--red);
+  .pill-nav::-webkit-scrollbar { display: none; }
+  .nav-badge {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--acc);
     color: #fff;
+    display: grid;
+    place-items: center;
+    font-family: var(--display);
+    font-size: 1.2rem;
+    letter-spacing: 0.04em;
     text-decoration: none;
+    flex-shrink: 0;
+  }
+  .pill-nav a.nav-link {
+    text-decoration: none;
+    color: var(--mute);
     font-size: 0.84rem;
-    font-weight: 700;
-    padding: 0.48rem 1.1rem;
-    border-radius: 4px;
+    font-weight: 600;
+    padding: 0.4rem 0.85rem;
+    border-radius: 99px;
     white-space: nowrap;
-    transition: background-color 0.2s, transform 0.15s;
+    transition: color 0.2s, background-color 0.2s;
+  }
+  .pill-nav a.nav-link:hover {
+    color: var(--ink);
+    background: var(--surface-2);
+  }
+  .nav-cta {
+    text-decoration: none;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 0.42rem 0.95rem;
+    border-radius: 99px;
+    white-space: nowrap;
+    transition: background-color 0.2s, color 0.2s;
   }
   .nav-cta:hover {
-    background: var(--red-hover);
-    transform: translateY(-1px);
+    background: var(--acc);
+    color: #fff;
   }
 
-  /* Alternating Light & Dark Editorial Bands */
-  .band {
-    padding: clamp(4rem, 7vw, 6.5rem) 0;
-    position: relative;
-  }
-  .band-light {
-    background: var(--light-bg);
-    color: var(--light-ink);
-  }
-  .band-soft {
-    background: var(--light-soft);
-    color: var(--light-ink);
-  }
-  .band-dark {
-    background: var(--dark-bg);
-    color: var(--dark-ink);
-  }
-
-  /* Split Editorial Section Header (OnePlus 7 signature) */
-  .split-head {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(1.5rem, 4vw, 3.5rem);
-    align-items: end;
-    margin-bottom: clamp(2.25rem, 4vw, 3.5rem);
-  }
-  .eyebrow {
+  /* Mono & Display helpers */
+  .mono-kicker {
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--acc);
     display: inline-block;
-    font-size: 0.92rem;
-    font-weight: 700;
+  }
+  .display {
+    font-family: var(--display);
     letter-spacing: 0.02em;
-    margin-bottom: 0.5rem;
+    line-height: 0.94;
+    font-weight: 400;
+    text-transform: uppercase;
   }
-  .eyebrow-red { color: var(--red); }
-  .eyebrow-emerald {
-    background: linear-gradient(90deg, #10b981, #34d399);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  .eyebrow-blue {
-    background: linear-gradient(90deg, #3b82f6, #8b5cf6);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  .eyebrow-cyan {
-    background: linear-gradient(90deg, #06b6d4, #3b82f6);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  h1, h2, h3 {
-    margin: 0;
-    letter-spacing: -0.03em;
-    line-height: 1.12;
-  }
-  h2 {
-    font-size: clamp(2rem, 3.6vw, 3rem);
-    font-weight: 800;
-  }
-  .split-copy {
-    font-size: 1.02rem;
-    line-height: 1.65;
-    margin: 0;
-  }
-  .band-light .split-copy, .band-soft .split-copy { color: var(--light-mute); }
-  .band-dark .split-copy { color: var(--dark-mute); }
 
   /* Hero */
   .hero {
-    padding: clamp(3.5rem, 6.5vw, 5.5rem) 0 clamp(3rem, 5vw, 4.5rem);
-    text-align: center;
+    padding: clamp(3.5rem, 6vw, 5.5rem) 0 clamp(2.5rem, 4vw, 3.5rem);
   }
-  .hero-kicker {
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: end;
+  }
+  .status-pill {
     display: inline-flex;
     align-items: center;
-    gap: 0.55rem;
-    font-size: 0.9rem;
-    font-weight: 700;
-    color: var(--red);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    margin-bottom: 1rem;
+    gap: 0.5rem;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    border-radius: 99px;
+    padding: 0.35rem 0.9rem;
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    color: var(--ink);
+    margin-bottom: 1.25rem;
+  }
+  .status-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.18);
   }
   .hero h1 {
-    font-size: clamp(2.8rem, 6vw, 4.75rem);
-    font-weight: 800;
-    margin-bottom: 0.75rem;
+    margin: 0;
+    font-size: clamp(3.6rem, 7.5vw, 6.4rem);
   }
-  .hero-tagline {
-    font-size: clamp(1.2rem, 2.2vw, 1.65rem);
+  .hero h1 .acc { color: var(--acc); }
+  .hero-role {
+    margin: 1rem 0 0.75rem;
+    font-size: 1.15rem;
     font-weight: 600;
-    color: var(--light-ink);
-    margin-bottom: 1rem;
+    color: var(--ink);
   }
-  .hero-sub {
-    max-width: 60ch;
-    margin: 0 auto 2rem;
-    color: var(--light-mute);
-    font-size: 1.04rem;
+  .hero-bio {
+    margin: 0;
+    color: var(--mute);
+    max-width: 58ch;
+    font-size: 1rem;
   }
   .hero-actions {
     display: flex;
-    justify-content: center;
     flex-wrap: wrap;
-    gap: 0.85rem;
-    margin-bottom: 3rem;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
   }
-  .btn-primary {
-    background: var(--red);
-    color: #fff;
-    border: 1px solid var(--red);
-    padding: 0.8rem 1.75rem;
-    border-radius: 4px;
-    font: inherit;
-    font-weight: 700;
-    font-size: 0.95rem;
-    text-decoration: none;
-    cursor: pointer;
-    transition: background-color 0.2s, transform 0.15s;
-  }
-  .btn-primary:hover {
-    background: var(--red-hover);
-    transform: translateY(-2px);
-  }
-  .btn-ghost {
-    background: transparent;
-    color: inherit;
-    border: 1px solid currentColor;
-    padding: 0.8rem 1.75rem;
-    border-radius: 4px;
-    font: inherit;
-    font-weight: 600;
-    font-size: 0.95rem;
-    text-decoration: none;
-    cursor: pointer;
-    opacity: 0.85;
-    transition: opacity 0.2s, transform 0.15s;
-  }
-  .btn-ghost:hover {
-    opacity: 1;
-    transform: translateY(-2px);
-  }
-
-  /* 4-Column Borderless Spec Strip (OnePlus 7 signature) */
-  .spec-strip {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    border-top: 1px solid var(--light-line);
-    border-bottom: 1px solid var(--light-line);
-    padding: 1.75rem 0;
-    gap: 1.5rem;
-    text-align: center;
-  }
-  .spec-item {
-    position: relative;
-    padding: 0 0.75rem;
-  }
-  .spec-item + .spec-item::before {
-    content: "";
-    position: absolute;
-    left: -0.75rem;
-    top: 15%;
-    bottom: 15%;
-    width: 1px;
-    background: var(--light-line);
-  }
-  .spec-item b {
-    display: block;
-    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    color: var(--light-ink);
-  }
-  .spec-item span {
-    display: block;
-    font-size: 0.88rem;
-    color: var(--light-mute);
-    margin-top: 0.25rem;
-  }
-
-  /* Dark Hardware-Style Showcase Banner */
-  .hardware-banner {
-    margin-top: 2.75rem;
-    background: radial-gradient(circle at 20% 20%, rgba(235, 0, 40, 0.22), transparent 55%),
-                radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.18), transparent 50%),
-                #080a0c;
-    color: #fff;
-    border-radius: 1rem;
-    padding: clamp(2rem, 4vw, 3rem);
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
+  .btn-acc, .btn-dark {
+    display: inline-flex;
     align-items: center;
-    gap: 2rem;
-    text-align: left;
-    border: 1px solid #1e232a;
-  }
-  .monogram {
-    width: 5.5rem;
-    height: 5.5rem;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--red), #9b001c);
-    display: grid;
-    place-items: center;
-    font-size: 2.25rem;
-    font-weight: 800;
-    color: #fff;
-    box-shadow: 0 0 0 8px rgba(235, 0, 40, 0.14);
-    flex-shrink: 0;
-  }
-  .hardware-banner h3 {
-    font-size: 1.35rem;
-    margin-bottom: 0.35rem;
-  }
-  .hardware-banner p {
-    margin: 0;
-    color: #a6b0ba;
-    font-size: 0.96rem;
-  }
-  .hardware-pill {
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    padding: 0.45rem 0.95rem;
+    justify-content: center;
     border-radius: 99px;
-    font-size: 0.84rem;
-    font-weight: 600;
-    color: #e5e7eb;
+    padding: 0.72rem 1.45rem;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.15s, background-color 0.2s, border-color 0.2s;
+  }
+  .btn-acc {
+    background: var(--acc);
+    color: #fff;
+    border: 1px solid var(--acc);
+  }
+  .btn-acc:hover {
+    background: #e03e12;
+    transform: translateY(-2px);
+  }
+  .btn-dark {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line-strong);
+  }
+  .btn-dark:hover {
+    border-color: var(--ink);
+    transform: translateY(-2px);
+  }
+
+  /* Hero Right Bento Metrics */
+  .hero-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+  .metric-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 0.9rem;
+    padding: 1.15rem 1.25rem;
+  }
+  .metric-card b {
+    display: block;
+    font-family: var(--display);
+    font-size: 2.35rem;
+    line-height: 1;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+  }
+  .metric-card b.orange { color: var(--acc); }
+  .metric-card span {
+    display: block;
+    margin-top: 0.35rem;
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    color: var(--mute);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* Infinite Marquee Ticker Ribbon */
+  .ticker-wrap {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+    overflow: hidden;
+    padding: 0.95rem 0;
+    margin-top: 2rem;
+  }
+  .ticker-track {
+    display: flex;
+    width: max-content;
+    gap: 2.25rem;
+    animation: ticker 28s linear infinite;
+  }
+  .ticker-track:hover { animation-play-state: paused; }
+  .ticker-item {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    color: var(--mute);
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+  .ticker-item::after {
+    content: "•";
+    color: var(--acc);
+    font-size: 1rem;
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* Sections */
+  section {
+    padding: clamp(3rem, 5.5vw, 4.75rem) 0;
+    border-bottom: 1px solid var(--line);
+    scroll-margin-top: 5rem;
+  }
+  .sec-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.25rem;
+    margin-bottom: 2.25rem;
+  }
+  .sec-head h2 {
+    margin: 0.35rem 0 0;
+    font-size: clamp(2.4rem, 4.8vw, 3.8rem);
+  }
+  .sec-head h2 .acc { color: var(--acc); }
+
+  /* Selected Work (01, 02, 03 numbered bento cards from reel) */
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .work-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    padding: 1.6rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .work-card:hover {
+    border-color: var(--acc);
+    transform: translateY(-3px);
+  }
+  .work-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .work-num {
+    font-family: var(--display);
+    font-size: 2.8rem;
+    line-height: 1;
+    color: var(--acc);
+  }
+  .work-type {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--mute);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .work-card h3 {
+    margin: 0.35rem 0 0.5rem;
+    font-size: 1.18rem;
+    line-height: 1.3;
+  }
+  .work-card p {
+    margin: 0;
+    color: var(--mute);
+    font-size: 0.92rem;
+  }
+
+  /* Track Record / Experience Split (exact reel layout!) */
+  .track-split {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.35fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+  .track-statement h2 {
+    margin: 0.5rem 0 0;
+    font-size: clamp(3rem, 5.5vw, 4.75rem);
+  }
+  .track-statement .big-num {
+    display: block;
+    font-family: var(--display);
+    font-size: clamp(4.2rem, 7vw, 6.2rem);
+    line-height: 0.9;
+    color: var(--acc);
+    margin-top: 0.35rem;
+  }
+  .track-list {
+    border-top: 1px solid var(--line);
+  }
+  .track-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.5rem 1.5rem;
+    padding: 1.35rem 0;
+    border-bottom: 1px solid var(--line);
+    align-items: start;
+  }
+  .track-row h3 {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+  .track-org {
+    color: var(--ink);
+    font-size: 0.92rem;
+    font-weight: 500;
+    margin-top: 0.15rem;
+  }
+  .track-desc {
+    color: var(--mute);
+    font-size: 0.9rem;
+    margin: 0.25rem 0 0;
+  }
+  .track-date {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--mute);
+    padding: 0.28rem 0.65rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 99px;
     white-space: nowrap;
   }
+  .track-row.current .track-date {
+    background: var(--acc-soft);
+    color: var(--acc);
+    border-color: rgba(255, 77, 28, 0.4);
+  }
 
-  /* Filter Bar (Dark Band) */
+  .intern-row {
+    margin-top: 2.25rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+  .intern-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 0.9rem;
+    padding: 1.25rem 1.4rem;
+  }
+  .intern-card h4 {
+    margin: 0.35rem 0 0.2rem;
+    font-size: 1.05rem;
+  }
+  .intern-card p {
+    margin: 0.25rem 0 0;
+    color: var(--mute);
+    font-size: 0.9rem;
+  }
+
+  /* Skills Filter & Bento Cards */
   .filter-bar {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
-    justify-content: flex-end;
+    gap: 0.45rem;
   }
   .filter-bar button {
-    background: transparent;
-    color: var(--dark-mute);
-    border: 1px solid var(--dark-line);
-    border-radius: 4px;
-    padding: 0.45rem 1rem;
+    background: var(--surface);
+    color: var(--mute);
+    border: 1px solid var(--line-strong);
+    border-radius: 99px;
+    padding: 0.42rem 0.95rem;
     font: inherit;
-    font-size: 0.88rem;
+    font-size: 0.84rem;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.2s;
   }
   .filter-bar button:hover {
-    color: #fff;
-    border-color: #4b5563;
+    color: var(--ink);
+    border-color: var(--mute);
   }
   .filter-bar button[aria-pressed="true"] {
-    background: var(--red);
+    background: var(--acc);
     color: #fff;
-    border-color: var(--red);
-  }
-
-  /* Skills Editorial Grid (Dark Band) */
-  .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem;
-  }
-  .skill-block {
-    background: var(--dark-surface);
-    border: 1px solid var(--dark-line);
-    border-radius: 0.75rem;
-    padding: 1.75rem;
-    transition: border-color 0.25s, transform 0.25s;
-  }
-  .skill-block:hover {
-    border-color: #364150;
-    transform: translateY(-3px);
-  }
-  .skill-block h3 {
-    font-size: 1.25rem;
-    margin: 0.35rem 0 1rem;
-  }
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-  .tag {
-    display: inline-block;
-    background: var(--dark-surface-2);
-    border: 1px solid var(--dark-line);
-    color: #e5e7eb;
-    border-radius: 4px;
-    padding: 0.32rem 0.75rem;
-    font-size: 0.85rem;
-    font-weight: 500;
-  }
-  .band-light .tag, .band-soft .tag {
-    background: var(--light-soft);
-    border-color: var(--light-line);
-    color: var(--light-ink);
-  }
-
-  /* Selected Work (Open 3-Column Editorial Columns on Light) */
-  .work-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2rem;
-    border-top: 1px solid var(--light-line);
-    padding-top: 2rem;
-  }
-  .work-item {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-  .work-item small {
-    color: var(--red);
-    font-weight: 700;
-    font-size: 0.82rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-  .work-item h3 {
-    font-size: 1.25rem;
-    line-height: 1.3;
-  }
-  .work-item p {
-    margin: 0;
-    color: var(--light-mute);
-    font-size: 0.95rem;
-  }
-
-  /* Career Timeline (Soft Light Band) */
-  .timeline {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-  .timeline-item {
-    display: grid;
-    grid-template-columns: 13.5rem 2.25rem minmax(0, 1fr);
-    align-items: start;
-    gap: 0.75rem;
-  }
-  .timeline-date {
-    text-align: right;
-    padding-top: 1.25rem;
-  }
-  .timeline-date span {
-    display: inline-block;
-    font-size: 0.84rem;
-    font-weight: 700;
-    padding: 0.3rem 0.8rem;
-    border-radius: 4px;
-    background: #fff;
-    border: 1px solid var(--light-line);
-    color: var(--light-ink);
-  }
-  .timeline-item.current .timeline-date span {
-    background: var(--red);
-    color: #fff;
-    border-color: var(--red);
-  }
-  .timeline-rail {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    height: 100%;
-    padding-top: 1.55rem;
-  }
-  .timeline-rail::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: -1.5rem;
-    width: 2px;
-    background: var(--light-line);
-  }
-  .timeline-item:first-child .timeline-rail::before { top: 1.85rem; }
-  .timeline-item:last-child .timeline-rail::before { bottom: auto; height: 1.85rem; }
-  .timeline-dot {
-    position: relative;
-    z-index: 1;
-    width: 0.85rem;
-    height: 0.85rem;
-    border-radius: 50%;
-    background: #fff;
-    border: 3px solid #cbd5e1;
-  }
-  .timeline-item.current .timeline-dot {
-    background: var(--red);
-    border-color: var(--red);
-    box-shadow: 0 0 0 5px rgba(235, 0, 40, 0.14);
-  }
-  .role-card {
-    background: #fff;
-    border: 1px solid var(--light-line);
-    border-left: 4px solid var(--light-line);
-    border-radius: 0.75rem;
-    padding: 1.35rem 1.5rem;
-    transition: border-left-color 0.2s, transform 0.2s;
-  }
-  .timeline-item.current .role-card {
-    border-left-color: var(--red);
-  }
-  .role-card:hover {
-    border-left-color: var(--red);
-    transform: translateY(-2px);
-  }
-  .role-card small {
-    color: var(--red);
-    font-weight: 700;
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-  }
-  .role-card h3 {
-    font-size: 1.2rem;
-    margin: 0.25rem 0;
-  }
-  .org-line {
-    font-size: 0.93rem;
-    font-weight: 600;
-    color: var(--light-ink);
-  }
-  .role-card p {
-    margin: 0.35rem 0 0;
-    color: var(--light-mute);
-    font-size: 0.95rem;
-  }
-
-  .internships-wrap {
-    margin-top: 3rem;
-    padding-top: 2.25rem;
-    border-top: 1px solid var(--light-line);
-  }
-  .internships-wrap h3.sub-title {
-    font-size: 1.35rem;
-    margin-bottom: 1.25rem;
+    border-color: var(--acc);
   }
   .grid-2 {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem;
+    gap: 1.25rem;
   }
   .grid-3 {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.5rem;
+    gap: 1.25rem;
   }
-
-  /* Education & Certifications (Dark Band) */
-  .edu-strip {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    border-top: 1px solid var(--dark-line);
-    border-bottom: 1px solid var(--dark-line);
-    padding: 2rem 0;
-    gap: 1.5rem;
-    margin-bottom: 2.5rem;
+  .bento-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    transition: border-color 0.2s;
   }
-  .edu-item small {
-    color: var(--emerald);
-    font-weight: 700;
-    font-size: 0.82rem;
-    letter-spacing: 0.04em;
+  .bento-card:hover { border-color: var(--line-strong); }
+  .bento-card h3 {
+    margin: 0.35rem 0 0.85rem;
+    font-size: 1.15rem;
   }
-  .edu-item h3 {
-    font-size: 1.2rem;
-    margin: 0.35rem 0 0.25rem;
-  }
-  .edu-item p {
-    margin: 0;
-    color: var(--dark-mute);
-    font-size: 0.94rem;
-  }
-  .cert-card {
-    background: var(--dark-surface);
-    border: 1px solid var(--dark-line);
-    border-radius: 0.75rem;
-    padding: 1.75rem;
-  }
-  .cert-card h3 {
-    font-size: 1.25rem;
-    margin: 0.35rem 0 0.9rem;
-  }
-  .cert-card ul {
+  .bento-card ul {
     margin: 0;
     padding-left: 1.15rem;
-    color: var(--dark-mute);
+    color: var(--mute);
+    font-size: 0.94rem;
   }
-  .cert-card li + li {
-    margin-top: 0.45rem;
+  .bento-card li + li { margin-top: 0.4rem; }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .tag {
+    display: inline-block;
+    background: var(--surface-2);
+    border: 1px solid var(--line-strong);
+    color: var(--ink);
+    border-radius: 6px;
+    padding: 0.28rem 0.7rem;
+    font-family: var(--mono);
+    font-size: 0.76rem;
   }
 
-  /* Interests & Connect (Light Band) */
+  /* Connect Footer Band */
   .connect-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
-    gap: 2rem;
-    align-items: stretch;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: 1.25rem;
   }
-  .interest-box {
-    background: var(--light-soft);
-    border: 1px solid var(--light-line);
-    border-radius: 0.75rem;
+  .connect-cta {
+    background: linear-gradient(135deg, var(--surface) 0%, #161010 100%);
+    border: 1px solid var(--line-strong);
+    border-radius: 1rem;
     padding: 1.75rem;
-  }
-  .interest-box h3 {
-    font-size: 1.45rem;
-    margin: 0.25rem 0 1rem;
-  }
-  .interest-box p {
-    margin: 1rem 0 0;
-    color: var(--light-mute);
-    font-size: 0.95rem;
-  }
-  .connect-box {
-    background: #080a0c;
-    color: #fff;
-    border-radius: 0.75rem;
-    padding: 2rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 1.5rem;
   }
-  .connect-box p {
-    margin: 0.5rem 0 0;
-    color: #a6b0ba;
+  .connect-cta h2 {
+    margin: 0.35rem 0 0.5rem;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+  }
+  .connect-cta p {
+    margin: 0;
+    color: var(--mute);
   }
   .contact-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
+    gap: 0.65rem;
   }
 
   footer {
-    background: var(--dark-bg);
-    color: var(--dark-mute);
-    border-top: 1px solid var(--dark-line);
-    padding: 2rem 0;
-    font-size: 0.88rem;
+    padding: 2rem 0 2.75rem;
+    color: var(--mute);
+    font-family: var(--mono);
+    font-size: 0.78rem;
   }
   .footer-inner {
     display: flex;
@@ -687,132 +566,231 @@
     gap: 0.75rem;
   }
 
-  /* Scroll Reveal */
-  .reveal {
-    opacity: 0;
-    transform: translateY(18px);
-    transition: opacity 0.55s ease, transform 0.55s ease;
-  }
-  .reveal.in {
-    opacity: 1;
-    transform: none;
-  }
   [hidden] { display: none !important; }
 
   @media (max-width: 960px) {
-    .split-head, .skills-grid, .work-grid, .grid-2, .grid-3, .edu-strip, .connect-grid {
+    .hero-grid, .work-grid, .track-split, .grid-2, .grid-3, .intern-row, .connect-grid {
       grid-template-columns: 1fr;
     }
-    .spec-strip {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .spec-item + .spec-item::before { display: none; }
-    .hardware-banner {
-      grid-template-columns: 1fr;
-      text-align: center;
-      justify-items: center;
-    }
-    .filter-bar { justify-content: flex-start; }
-    .timeline-item {
-      grid-template-columns: 1.75rem minmax(0, 1fr);
-      gap: 0.35rem 0.75rem;
-    }
-    .timeline-date { grid-column: 2; text-align: left; padding-top: 0; }
-    .timeline-rail { grid-column: 1; grid-row: 1 / span 2; padding-top: 0.45rem; }
-    .timeline-item:first-child .timeline-rail::before { top: 0.75rem; }
-    .timeline-item:last-child .timeline-rail::before { height: 0.75rem; }
   }
   @media (max-width: 640px) {
-    .nav-links { display: none; }
-    .spec-strip { grid-template-columns: 1fr; }
+    .pill-nav a.nav-link { display: none; }
+    .hero-metrics { grid-template-columns: 1fr 1fr; }
   }
 </style>
 </head>
 <body>
-  <header class="subnav" id="subnav">
-    <div class="container subnav-inner">
-      <a class="brand" href="#">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>Vignesh Boopalan</span>
-      </a>
-      <div class="nav-right">
-        <nav class="nav-links" aria-label="Primary">
-          <a href="#skills">Skills</a>
-          <a href="#research">Selected work</a>
-          <a href="#experience">Experience</a>
-          <a href="#education">Credentials</a>
-        </nav>
-        <a class="nav-cta" href="#contact">Let’s connect</a>
-      </div>
-    </div>
-  </header>
+  <div class="nav-wrap">
+    <nav class="pill-nav" aria-label="Primary">
+      <a class="nav-badge" href="#" aria-label="Top">V</a>
+      <a class="nav-link" href="#work">Work</a>
+      <a class="nav-link" href="#experience">Track Record</a>
+      <a class="nav-link" href="#skills">Skills</a>
+      <a class="nav-link" href="#education">Credentials</a>
+      <a class="nav-cta" href="#contact">Connect</a>
+    </nav>
+  </div>
 
   <main>
-    <!-- Band 1: Light Hero -->
-    <section class="band-light hero" data-nav="light">
-      <div class="container">
-        <div class="hero-kicker">Sustainability • Analytics • Agri-Business</div>
-        <h1>Vignesh Boopalan</h1>
-        <div class="hero-tagline">Agri Sales Manager — Field Operations &amp; Compliance Analytics</div>
-        <p class="hero-sub">Sustainability &amp; Reporting Analytics professional with 2+ years of hands-on experience in Power BI dashboarding, Advanced Excel validation controls, ~200 MW I-REC lifecycle verification, and compliance auditing across South India. Passionate about emerging agri-tech, sustainability, and computer &amp; system hardware.</p>
-        <div class="hero-actions">
-          <a class="btn-primary" href="#research">Explore selected work</a>
-          <a class="btn-ghost" href="#experience">View career timeline</a>
+    <!-- Hero -->
+    <div class="container hero">
+      <div class="hero-grid">
+        <div>
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Agri Sales Manager • Vishakan Biotech</span>
+          </div>
+          <h1 class="display">Vignesh <span class="acc">Boopalan</span></h1>
+          <div class="hero-role">Sustainability &amp; ESG Reporting • Power BI &amp; Data Analytics • Agri-Business</div>
+          <p class="hero-bio">2+ years of hands-on experience in Power BI dashboarding, Advanced Excel validation controls, ~200 MW I-REC lifecycle verification, and compliance auditing across South India. Passionate about emerging agri-tech, sustainability, and computer &amp; system hardware.</p>
+          <div class="hero-actions">
+            <a class="btn-acc" href="#work">Selected work</a>
+            <a class="btn-dark" href="#contact">Let’s connect</a>
+          </div>
         </div>
 
-        <div class="spec-strip">
-          <div class="spec-item">
-            <b>2+ yrs</b>
-            <span>Analytics &amp; sustainability</span>
+        <div class="hero-metrics">
+          <div class="metric-card">
+            <b class="orange">2+ YRS</b>
+            <span>Analytics &amp; ESG</span>
           </div>
-          <div class="spec-item">
+          <div class="metric-card">
             <b>~200 MW</b>
-            <span>I-REC lifecycle verification</span>
+            <span>I-REC Verification</span>
           </div>
-          <div class="spec-item">
-            <b>6 Districts</b>
-            <span>TN &amp; Kerala operations</span>
+          <div class="metric-card">
+            <b>6 DIST</b>
+            <span>TN &amp; Kerala Ops</span>
           </div>
-          <div class="spec-item">
-            <b>IIT-M</b>
-            <span>Pravartak Top Performer</span>
+          <div class="metric-card">
+            <b class="orange">IIT-M</b>
+            <span>Top Performer</span>
           </div>
         </div>
+      </div>
+    </div>
 
-        <div class="hardware-banner reveal">
-          <div class="monogram" aria-label="Vignesh Boopalan monogram">V</div>
+    <!-- Scrolling Marquee Ticker -->
+    <div class="ticker-wrap" aria-label="Core tools and standards">
+      <div class="ticker-track">
+        <span class="ticker-item">Power BI</span>
+        <span class="ticker-item">Advanced Excel</span>
+        <span class="ticker-item">GHG Protocol (Scope 2 &amp; 3)</span>
+        <span class="ticker-item">SBTi Frameworks</span>
+        <span class="ticker-item">I-REC (~200 MW)</span>
+        <span class="ticker-item">BRSR / GRI / ESRS</span>
+        <span class="ticker-item">ISO 19011 &amp; 17065</span>
+        <span class="ticker-item">Make.com Automation</span>
+        <span class="ticker-item">Python &amp; SQL</span>
+        <span class="ticker-item">Power BI</span>
+        <span class="ticker-item">Advanced Excel</span>
+        <span class="ticker-item">GHG Protocol (Scope 2 &amp; 3)</span>
+        <span class="ticker-item">SBTi Frameworks</span>
+        <span class="ticker-item">I-REC (~200 MW)</span>
+        <span class="ticker-item">BRSR / GRI / ESRS</span>
+        <span class="ticker-item">ISO 19011 &amp; 17065</span>
+        <span class="ticker-item">Make.com Automation</span>
+        <span class="ticker-item">Python &amp; SQL</span>
+      </div>
+    </div>
+
+    <!-- 01 / 02 / 03 Selected Work -->
+    <section id="work">
+      <div class="container">
+        <div class="sec-head">
           <div>
-            <h3>Vishakan Biotech Pvt Ltd • Coimbatore</h3>
-            <p>Leading multi-district plant biologicals operations, Power BI KPI reporting, and field team governance across Tamil Nadu and Kerala.</p>
+            <span class="mono-kicker">Selected Work</span>
+            <h2 class="display">Work That <span class="acc">Ships.</span></h2>
           </div>
-          <span class="hardware-pill">July 2026 – Present</span>
+        </div>
+        <div class="work-grid">
+          <article class="work-card">
+            <div>
+              <div class="work-top">
+                <span class="work-num">01</span>
+                <span class="work-type">Paper • 2025</span>
+              </div>
+              <h3>Agricultural Blockchain Technology for Supply Chain Traceability</h3>
+              <p>Published in <em>Plant Science Today</em> (PST).</p>
+            </div>
+            <div class="tags">
+              <span class="tag">Blockchain</span>
+              <span class="tag">Traceability</span>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div>
+              <div class="work-top">
+                <span class="work-num">02</span>
+                <span class="work-type">MBA Thesis</span>
+              </div>
+              <h3>Market Potential of Mango Puree</h3>
+              <p>Study on aseptic fruit products in Krishnagiri District, Tamil Nadu.</p>
+            </div>
+            <div class="tags">
+              <span class="tag">Market Analysis</span>
+              <span class="tag">Agri-Business</span>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div>
+              <div class="work-top">
+                <span class="work-num">03</span>
+                <span class="work-type">Automation</span>
+              </div>
+              <h3>Agriculture News to LinkedIn Pipeline</h3>
+              <p>Make.com workflow that drafts and publishes posts from news feeds.</p>
+            </div>
+            <div class="tags">
+              <span class="tag">Make.com</span>
+              <span class="tag">AI Content</span>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Band 2: Dark Performance / Skills -->
-    <section class="band band-dark" id="skills" data-nav="dark">
+    <!-- Track Record / Experience + Internships -->
+    <section id="experience">
       <div class="container">
-        <div class="split-head reveal">
-          <div>
-            <span class="eyebrow eyebrow-red">Core Stack &amp; Capabilities</span>
-            <h2>Built for data, climate, and field scale.</h2>
+        <div class="track-split">
+          <div class="track-statement">
+            <span class="mono-kicker">Track Record</span>
+            <h2 class="display">Built Fast.<br>Verified <span class="acc">Real.</span></h2>
+            <span class="big-num">2+ YRS.</span>
           </div>
+
           <div>
-            <p class="split-copy" style="margin-bottom:1.15rem">Filter across analytics, ESG compliance, agri-business operations, and auditing credentials.</p>
-            <nav class="filter-bar" aria-label="Filter skills">
-              <button data-f="all" aria-pressed="true">All</button>
-              <button data-f="tech" aria-pressed="false">Analytics</button>
-              <button data-f="green" aria-pressed="false">Sustainability</button>
-              <button data-f="ops" aria-pressed="false">Operations &amp; Agri</button>
-              <button data-f="digital" aria-pressed="false">Auditing &amp; Digital</button>
-            </nav>
+            <div class="track-list">
+              <article class="track-row current">
+                <div>
+                  <h3>Agri Sales Manager</h3>
+                  <div class="track-org">Vishakan Biotech Pvt Ltd • Coimbatore</div>
+                  <p class="track-desc">Field ops &amp; KPIs</p>
+                </div>
+                <span class="track-date">July 2026 – Present</span>
+              </article>
+
+              <article class="track-row">
+                <div>
+                  <h3>Sales &amp; Business Development</h3>
+                  <div class="track-org">ARA Green Energy • Tamil Nadu</div>
+                  <p class="track-desc">I-REC &amp; GHG verification</p>
+                </div>
+                <span class="track-date">Oct 2025 – Mar 2026</span>
+              </article>
+
+              <article class="track-row">
+                <div>
+                  <h3>Retail Sales &amp; Brand Executive</h3>
+                  <div class="track-org">Akshayakalpa Organic • Chennai</div>
+                  <p class="track-desc">Retail &amp; sustainability audits</p>
+                </div>
+                <span class="track-date">Oct 2024 – Sep 2025</span>
+              </article>
+            </div>
+
+            <div class="intern-row">
+              <article class="intern-card">
+                <span class="mono-kicker">Internship • 2 months</span>
+                <h4>Pavithran Aseptic Fruit Products Pvt Ltd</h4>
+                <div class="track-org">Paiyur Group • Krishnagiri</div>
+                <p>Aseptic fruit processing</p>
+              </article>
+              <article class="intern-card">
+                <span class="mono-kicker">Internship</span>
+                <h4>Tropica Seeds Pvt Ltd</h4>
+                <div class="track-org">R&amp;D Division</div>
+                <p>R&amp;D field operations</p>
+              </article>
+            </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="skills-grid">
-          <article class="skill-block reveal" data-d="tech">
-            <span class="eyebrow eyebrow-blue">Data &amp; Automation</span>
+    <!-- Skills -->
+    <section id="skills">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="mono-kicker">Capabilities</span>
+            <h2 class="display">Core <span class="acc">Skills.</span></h2>
+          </div>
+          <nav class="filter-bar" aria-label="Filter skills">
+            <button data-f="all" aria-pressed="true">All</button>
+            <button data-f="tech" aria-pressed="false">Analytics</button>
+            <button data-f="green" aria-pressed="false">Sustainability</button>
+            <button data-f="ops" aria-pressed="false">Operations &amp; Agri</button>
+            <button data-f="digital" aria-pressed="false">Auditing &amp; Digital</button>
+          </nav>
+        </div>
+
+        <div class="grid-2">
+          <article class="bento-card" data-d="tech">
+            <span class="mono-kicker">Analytics</span>
             <h3>Reporting &amp; analytics</h3>
             <div class="tags">
               <span class="tag">Power BI dashboards</span>
@@ -821,8 +799,8 @@
             </div>
           </article>
 
-          <article class="skill-block reveal" data-d="green">
-            <span class="eyebrow eyebrow-emerald">Climate &amp; ESG</span>
+          <article class="bento-card" data-d="green">
+            <span class="mono-kicker">Sustainability</span>
             <h3>Sustainability &amp; ESG compliance</h3>
             <div class="tags">
               <span class="tag">GHG Protocol (Scope 2 &amp; 3)</span>
@@ -832,8 +810,8 @@
             </div>
           </article>
 
-          <article class="skill-block reveal" data-d="ops">
-            <span class="eyebrow eyebrow-red">Field &amp; Market Execution</span>
+          <article class="bento-card" data-d="ops">
+            <span class="mono-kicker">Operations &amp; Agri</span>
             <h3>Operations, leadership &amp; agriculture</h3>
             <div class="tags">
               <span class="tag">Market analysis</span>
@@ -844,8 +822,8 @@
             </div>
           </article>
 
-          <article class="skill-block reveal" data-d="digital">
-            <span class="eyebrow eyebrow-cyan">Standards &amp; Growth</span>
+          <article class="bento-card" data-d="digital">
+            <span class="mono-kicker">Auditing &amp; Digital</span>
             <h3>Auditing &amp; digital</h3>
             <div class="tags">
               <span class="tag">ISO 19011 &amp; ISO 17065</span>
@@ -858,135 +836,37 @@
       </div>
     </section>
 
-    <!-- Band 3: Light Selected Work -->
-    <section class="band band-light" id="research" data-nav="light">
+    <!-- Education & Certifications -->
+    <section id="education">
       <div class="container">
-        <div class="split-head reveal">
+        <div class="sec-head">
           <div>
-            <span class="eyebrow eyebrow-red">Research &amp; Projects</span>
-            <h2>Selected work.</h2>
-          </div>
-          <p class="split-copy">Peer-reviewed research, agri-business market studies, and workflow automation pipelines.</p>
-        </div>
-
-        <div class="work-grid">
-          <article class="work-item reveal">
-            <small>Published research paper, 2025</small>
-            <h3>Agricultural Blockchain Technology for Supply Chain Traceability</h3>
-            <p>Published in <em>Plant Science Today</em> (PST).</p>
-          </article>
-          <article class="work-item reveal">
-            <small>MBA thesis</small>
-            <h3>Market potential of mango puree</h3>
-            <p>Study focused on aseptic fruit products in Krishnagiri District, Tamil Nadu.</p>
-          </article>
-          <article class="work-item reveal">
-            <small>Automation</small>
-            <h3>Agriculture news to LinkedIn posts</h3>
-            <p>A Make.com pipeline that drafts and posts content from news feeds.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Band 4: Soft Light Career Timeline & Internships -->
-    <section class="band band-soft" id="experience" data-nav="light">
-      <div class="container">
-        <div class="split-head reveal">
-          <div>
-            <span class="eyebrow eyebrow-red">Career</span>
-            <h2>Experience &amp; internships.</h2>
-          </div>
-          <p class="split-copy">Chronological progression across agri-sales operations, renewable energy verification, and sustainable food supply chains.</p>
-        </div>
-
-        <div class="timeline">
-          <div class="timeline-item current reveal">
-            <div class="timeline-date"><span>July 2026 – Present</span></div>
-            <div class="timeline-rail" aria-hidden="true"><div class="timeline-dot"></div></div>
-            <article class="role-card">
-              <small>Current role</small>
-              <h3>Agri Sales Manager</h3>
-              <div class="org-line">Vishakan Biotech Pvt Ltd • Coimbatore</div>
-              <p>Field ops &amp; KPIs</p>
-            </article>
-          </div>
-
-          <div class="timeline-item reveal">
-            <div class="timeline-date"><span>Oct 2025 – Mar 2026</span></div>
-            <div class="timeline-rail" aria-hidden="true"><div class="timeline-dot"></div></div>
-            <article class="role-card">
-              <small>6 months</small>
-              <h3>Sales &amp; Business Development</h3>
-              <div class="org-line">ARA Green Energy • Tamil Nadu</div>
-              <p>I-REC &amp; GHG verification</p>
-            </article>
-          </div>
-
-          <div class="timeline-item reveal">
-            <div class="timeline-date"><span>Oct 2024 – Sep 2025</span></div>
-            <div class="timeline-rail" aria-hidden="true"><div class="timeline-dot"></div></div>
-            <article class="role-card">
-              <small>1 year</small>
-              <h3>Retail Sales &amp; Brand Executive</h3>
-              <div class="org-line">Akshayakalpa Organic • Chennai</div>
-              <p>Retail &amp; sustainability audits</p>
-            </article>
+            <span class="mono-kicker">Academic &amp; Credentials</span>
+            <h2 class="display">Education &amp; <span class="acc">Certs.</span></h2>
           </div>
         </div>
 
-        <div class="internships-wrap reveal">
-          <h3 class="sub-title">Internships</h3>
-          <div class="grid-2">
-            <article class="role-card">
-              <small>Internship • 2 months</small>
-              <h3>Pavithran Aseptic Fruit Products Pvt Ltd</h3>
-              <div class="org-line">Paiyur Group • Krishnagiri</div>
-              <p>Aseptic fruit processing</p>
-            </article>
-            <article class="role-card">
-              <small>Internship</small>
-              <h3>Tropica Seeds Pvt Ltd</h3>
-              <div class="org-line">R&amp;D Division</div>
-              <p>R&amp;D field operations</p>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Band 5: Dark Education & Certifications -->
-    <section class="band band-dark" id="education" data-nav="dark">
-      <div class="container">
-        <div class="split-head reveal">
-          <div>
-            <span class="eyebrow eyebrow-emerald">Academic Foundation</span>
-            <h2>Education and credentials.</h2>
-          </div>
-          <p class="split-copy">Agricultural sciences, agri-business management, environmental science, and industry certifications.</p>
-        </div>
-
-        <div class="edu-strip reveal">
-          <article class="edu-item">
-            <small>Pursuing (2026)</small>
+        <div class="grid-3" style="margin-bottom:1.25rem">
+          <article class="bento-card">
+            <span class="mono-kicker">Pursuing (2026)</span>
             <h3>M.Sc. Environmental Science</h3>
-            <p>IGNOU</p>
+            <p style="margin:0;color:var(--mute)">IGNOU</p>
           </article>
-          <article class="edu-item">
-            <small>2022 – 2024</small>
+          <article class="bento-card">
+            <span class="mono-kicker">2022 – 2024</span>
             <h3>MBA, Agri-Business Management</h3>
-            <p>TNAU, Coimbatore</p>
+            <p style="margin:0;color:var(--mute)">TNAU, Coimbatore</p>
           </article>
-          <article class="edu-item">
-            <small>2018 – 2022</small>
+          <article class="bento-card">
+            <span class="mono-kicker">2018 – 2022</span>
             <h3>B.Sc. (Hons) Agriculture</h3>
-            <p>TNAU, Coimbatore</p>
+            <p style="margin:0;color:var(--mute)">TNAU, Coimbatore</p>
           </article>
         </div>
 
         <div class="grid-2">
-          <article class="cert-card reveal">
-            <span class="eyebrow eyebrow-blue">Certifications</span>
+          <article class="bento-card">
+            <span class="mono-kicker">Certifications</span>
             <h3>Data &amp; Digital</h3>
             <ul>
               <li>GHG Accounting Masterclass</li>
@@ -995,8 +875,8 @@
             </ul>
           </article>
 
-          <article class="cert-card reveal">
-            <span class="eyebrow eyebrow-emerald">Certifications</span>
+          <article class="bento-card">
+            <span class="mono-kicker">Certifications</span>
             <h3>Agriculture &amp; Agri-Tech</h3>
             <ul>
               <li>AI Applications in Agriculture — ICAR-NAARM</li>
@@ -1009,12 +889,12 @@
       </div>
     </section>
 
-    <!-- Band 6: Light Interests & Connect -->
-    <section class="band band-light" id="contact" data-nav="light">
+    <!-- Interests & Connect -->
+    <section id="contact" style="border-bottom:none">
       <div class="container">
         <div class="connect-grid">
-          <article class="interest-box reveal" id="hobbies">
-            <span class="eyebrow eyebrow-red">Beyond Work</span>
+          <article class="bento-card" id="hobbies">
+            <span class="mono-kicker">Beyond Work</span>
             <h3>Interests, hobbies &amp; languages</h3>
             <div class="tags">
               <span class="tag">New technology &amp; agri-tech</span>
@@ -1024,20 +904,20 @@
               <span class="tag">Tamil</span>
               <span class="tag">English</span>
             </div>
-            <p>Deeply interested in learning new technologies, agricultural innovations, and computer &amp; system hardware—more certifications and projects coming soon.</p>
+            <p style="margin:1rem 0 0;color:var(--mute);font-size:0.92rem">Deeply interested in learning new technologies, agricultural innovations, and computer &amp; system hardware—more certifications and projects coming soon.</p>
           </article>
 
-          <div class="connect-box reveal">
+          <div class="connect-cta">
             <div>
-              <span class="eyebrow eyebrow-red">Start a Conversation</span>
-              <h2 style="font-size:clamp(1.75rem,3vw,2.4rem)">Let’s connect.</h2>
+              <span class="mono-kicker">Start a Conversation</span>
+              <h2 class="display">Let’s <span class="acc">Connect.</span></h2>
               <p>Happy to talk about sustainability reporting, ESG compliance, data analytics, biological inputs, and agri-business.</p>
             </div>
             <div class="contact-links">
-              <a class="btn-primary" href="https://www.linkedin.com/in/vignesh-b-agri/" target="_blank" rel="noopener">Connect on LinkedIn</a>
-              <a class="btn-ghost" href="https://www.youtube.com/@DopamineAndDigital" target="_blank" rel="noopener">YouTube: Dopamine and Digital</a>
-              <a class="btn-ghost" href="mailto:vig51155@gmail.com">vig51155@gmail.com</a>
-              <button class="btn-ghost" id="copy-email" type="button">Copy email</button>
+              <a class="btn-acc" href="https://www.linkedin.com/in/vignesh-b-agri/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+              <a class="btn-dark" href="https://www.youtube.com/@DopamineAndDigital" target="_blank" rel="noopener">YouTube: Dopamine and Digital</a>
+              <a class="btn-dark" href="mailto:vig51155@gmail.com">vig51155@gmail.com</a>
+              <button class="btn-dark" id="copy-email" type="button">Copy email</button>
             </div>
           </div>
         </div>
@@ -1047,13 +927,12 @@
 
   <footer>
     <div class="container footer-inner">
-      <span>Vignesh Boopalan • Sustainability, analytics and agri-business</span>
-      <span>Hosur / Chennai / Coimbatore, Tamil Nadu</span>
+      <span>VIGNESH BOOPALAN // SUSTAINABILITY, ANALYTICS &amp; AGRI-BUSINESS</span>
+      <span>HOSUR / CHENNAI / COIMBATORE, TAMIL NADU</span>
     </div>
   </footer>
 
   <script>
-    // Skills filter
     const buttons = document.querySelectorAll('.filter-bar button');
     buttons.forEach(btn => {
       btn.onclick = () => {
@@ -1064,7 +943,6 @@
       };
     });
 
-    // Copy email
     const copyBtn = document.getElementById('copy-email');
     copyBtn.onclick = async () => {
       try {
@@ -1075,39 +953,6 @@
         copyBtn.textContent = 'vig51155@gmail.com';
       }
     };
-
-    // Adaptive sticky sub-nav (switches light/dark based on visible band)
-    const subnav = document.getElementById('subnav');
-    const navSections = document.querySelectorAll('section[data-nav]');
-    const updateSubnavTheme = () => {
-      const y = 70;
-      let mode = 'light';
-      navSections.forEach(sec => {
-        const rect = sec.getBoundingClientRect();
-        if (rect.top <= y && rect.bottom > y) {
-          mode = sec.dataset.nav;
-        }
-      });
-      subnav.classList.toggle('is-dark', mode === 'dark');
-    };
-    window.addEventListener('scroll', updateSubnavTheme, { passive: true });
-    updateSubnavTheme();
-
-    // Scroll reveal
-    const reveals = document.querySelectorAll('.reveal');
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('in');
-            io.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.08 });
-      reveals.forEach(el => io.observe(el));
-    } else {
-      reveals.forEach(el => el.classList.add('in'));
-    }
   </script>
 </body>
 </html>
