@@ -678,6 +678,100 @@
     font-size: 0.92rem;
   }
 
+  /* Living Plant Career Tree (Seed -> Sprout -> Energy Rays -> Fruits & Vegetables) */
+  .plant-tree {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 15rem minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    gap: 1.75rem 1.25rem;
+    align-items: center;
+    margin-top: 2rem;
+  }
+  .plant-stem-col {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    height: 100%;
+    min-height: 33rem;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    position: relative;
+  }
+  .plant-stem-col svg {
+    width: 100%;
+    height: 100%;
+    max-width: 15rem;
+    overflow: visible;
+  }
+  .plant-branch-path {
+    stroke-dasharray: 900;
+    stroke-dashoffset: 900;
+    transition: stroke-dashoffset 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .plant-tree.is-grown .plant-branch-path {
+    stroke-dashoffset: 0;
+  }
+  .plant-ray {
+    animation: rayPulse 2.8s ease-in-out infinite alternate;
+    transform-origin: 120px 260px;
+  }
+  @keyframes rayPulse {
+    0% { opacity: 0.45; }
+    100% { opacity: 1; }
+  }
+  .plant-node-left { grid-column: 1; }
+  .plant-node-right { grid-column: 3; }
+  .plant-node-1 { grid-row: 1; }
+  .plant-node-2 { grid-row: 2; }
+  .plant-node-3 { grid-row: 3; }
+  .plant-card {
+    background: var(--surface);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--line-strong);
+    border-radius: 1rem;
+    padding: 1.35rem 1.5rem;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .plant-card:hover {
+    border-color: var(--acc);
+    transform: translateY(-2px);
+  }
+  .plant-card.is-current {
+    border-color: rgba(52, 211, 153, 0.5);
+    box-shadow: 0 18px 40px -20px rgba(52, 211, 153, 0.25);
+  }
+  .plant-card.is-rays {
+    border-color: rgba(255, 77, 28, 0.45);
+    box-shadow: 0 18px 40px -20px rgba(255, 77, 28, 0.2);
+  }
+  .plant-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+  }
+  .plant-stage-tag {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--green);
+  }
+  .plant-card.is-rays .plant-stage-tag { color: var(--acc); }
+  .plant-card h3 {
+    margin: 0;
+    font-size: 1.18rem;
+  }
+  .plant-card:hover .hover-elaborate,
+  .plant-card:focus-within .hover-elaborate {
+    max-height: 5.5rem;
+    opacity: 1;
+    margin-top: 0.55rem;
+  }
+
   /* Track Record / Experience Split */
   .track-split {
     display: grid;
@@ -975,9 +1069,11 @@
   [hidden] { display: none !important; }
 
   @media (max-width: 960px) {
-    .hero-grid, .rollup-grid, .work-grid, .track-split, .grid-2, .grid-3, .intern-row, .connect-grid {
+    .hero-grid, .rollup-grid, .work-grid, .track-split, .plant-tree, .grid-2, .grid-3, .intern-row, .connect-grid {
       grid-template-columns: 1fr;
     }
+    .plant-stem-col { display: none; }
+    .plant-node-left, .plant-node-right { grid-column: 1; grid-row: auto; }
   }
   @media (max-width: 640px) {
     .pill-nav a.nav-link { display: none; }
@@ -1212,65 +1308,128 @@
       </div>
     </section>
 
-    <!-- Track Record / Experience + Internships -->
+    <!-- Living Plant Career Tree / Experience + Internships -->
     <section id="experience">
       <div class="container">
-        <div class="track-split">
-          <div class="track-statement">
-            <span class="mono-kicker">Track Record</span>
-            <h2 class="display">Built Fast.<br>Verified <span class="acc">Real.</span></h2>
-            <span class="big-num">2+ YRS.</span>
-            <p class="scroll-type" data-type="// Move cursor over any role to view full scope"></p>
-          </div>
-
+        <div class="sec-head">
           <div>
-            <div class="track-list">
-              <article class="track-row current" tabindex="0">
-                <div>
-                  <h3>Agri Sales Manager</h3>
-                  <div class="track-org">Vishakan Biotech Pvt Ltd • Coimbatore</div>
-                  <p class="track-desc">Field ops &amp; KPIs</p>
-                  <div class="hover-elaborate">Leading an 8-member field team across 6 districts in TN &amp; Kerala with Power BI &amp; Excel KPI dashboards.</div>
-                </div>
-                <span class="track-date">July 2026 – Present</span>
-              </article>
-
-              <article class="track-row" tabindex="0">
-                <div>
-                  <h3>Sales &amp; Business Development</h3>
-                  <div class="track-org">ARA Green Energy • Tamil Nadu</div>
-                  <p class="track-desc">I-REC &amp; GHG verification</p>
-                  <div class="hover-elaborate">End-to-end ~200 MW I-REC registration, 100 kW solar onboarding, and GHG Protocol Scope 2 &amp; SBTi audit dossiers.</div>
-                </div>
-                <span class="track-date">Oct 2025 – Mar 2026</span>
-              </article>
-
-              <article class="track-row" tabindex="0">
-                <div>
-                  <h3>Retail Sales &amp; Brand Executive</h3>
-                  <div class="track-org">Akshayakalpa Organic • Chennai</div>
-                  <p class="track-desc">Retail &amp; sustainability audits</p>
-                  <div class="hover-elaborate">Zero-chemical supply chain compliance audits across retail outlets and sustainability outreach across 12 institutions.</div>
-                </div>
-                <span class="track-date">Oct 2024 – Sep 2025</span>
-              </article>
-            </div>
-
-            <div class="intern-row">
-              <article class="intern-card">
-                <span class="mono-kicker">Internship • 2 months</span>
-                <h4>Pavithran Aseptic Fruit Products Pvt Ltd</h4>
-                <div class="track-org">Paiyur Group • Krishnagiri</div>
-                <p>Aseptic fruit processing</p>
-              </article>
-              <article class="intern-card">
-                <span class="mono-kicker">Internship</span>
-                <h4>Tropica Seeds Pvt Ltd</h4>
-                <div class="track-org">R&amp;D Division</div>
-                <p>R&amp;D field operations</p>
-              </article>
-            </div>
+            <span class="mono-kicker">Living Plant Backbone • Track Record</span>
+            <h2 class="display">From Seed To <span class="acc">Harvest.</span></h2>
+            <p class="scroll-type" data-type="// Sprouting at Akshayakalpa -> radiating carbon rays at ARA Green Energy -> fruiting at Vishakan Biotech"></p>
           </div>
+          <span class="big-num" style="font-family:var(--display);font-size:clamp(3rem,5vw,4.5rem);line-height:0.9;color:var(--acc)">2+ YRS.</span>
+        </div>
+
+        <div class="plant-tree" id="plant-tree">
+          <!-- Stage 1 (Top Canopy): Vishakan Biotech -> Fruits & Vegetables -->
+          <article class="plant-card is-current plant-node-left plant-node-1" tabindex="0">
+            <div class="plant-card-top">
+              <span class="plant-stage-tag">Fruits &amp; Harvest Canopy</span>
+              <span class="track-date" style="background:rgba(52,211,153,0.14);color:var(--green);border-color:rgba(52,211,153,0.4)">July 2026 – Present</span>
+            </div>
+            <h3>Agri Sales Manager</h3>
+            <div class="track-org">Vishakan Biotech Pvt Ltd • Coimbatore</div>
+            <p class="track-desc">Field ops &amp; KPIs</p>
+            <div class="hover-elaborate">Leading an 8-member field team across 6 districts in TN &amp; Kerala with Power BI &amp; Excel KPI dashboards for plant biologicals &amp; crop yield.</div>
+          </article>
+
+          <!-- Center Living Plant SVG Spine -->
+          <div class="plant-stem-col" aria-hidden="true">
+            <svg viewBox="0 0 240 540" fill="none">
+              <defs>
+                <linearGradient id="stemGrad" x1="120" y1="520" x2="120" y2="30" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ff4d1c"/>
+                  <stop offset="35%" stop-color="#10b981"/>
+                  <stop offset="100%" stop-color="#6ee7b7"/>
+                </linearGradient>
+                <radialGradient id="rayGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ff4d1c" stop-opacity="0.55"/>
+                  <stop offset="100%" stop-color="#ff4d1c" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <!-- Main Living Stem growing from Seed (bottom) to Canopy (top) -->
+              <path class="plant-branch-path" d="M120 515 C114 430, 128 340, 120 265 C112 190, 126 115, 120 55" stroke="url(#stemGrad)" stroke-width="5" stroke-linecap="round"/>
+
+              <!-- Bottom: Seed & Roots + Branch Left to Akshayakalpa Organic -->
+              <path class="plant-branch-path" d="M120 465 C92 465, 45 458, 4 445" stroke="#34d399" stroke-width="2.5" stroke-linecap="round"/>
+              <path class="plant-branch-path" d="M120 508 C100 520, 86 530, 74 536 M120 508 C120 524, 120 532, 120 538 M120 508 C140 520, 154 530, 166 536" stroke="#ff4d1c" stroke-width="2" stroke-linecap="round"/>
+              <!-- Sprout Cotyledon Leaves -->
+              <path d="M120 462 C136 444, 158 442, 166 452 C154 464, 134 468, 120 462 Z" fill="#10b981"/>
+              <path d="M120 450 C102 432, 82 434, 76 444 C88 456, 106 458, 120 450 Z" fill="#34d399"/>
+              <ellipse cx="120" cy="505" rx="11" ry="15" fill="#ff4d1c"/>
+              <circle cx="4" cy="445" r="4" fill="#34d399"/>
+
+              <!-- Middle: Radiating Solar / Carbon Credit Rays + Branch Right to ARA Green Energy -->
+              <circle class="plant-ray" cx="120" cy="265" r="56" fill="url(#rayGlow)"/>
+              <g class="plant-ray" stroke="#ff4d1c" stroke-width="1.8" stroke-linecap="round">
+                <line x1="120" y1="265" x2="178" y2="225"/>
+                <line x1="120" y1="265" x2="195" y2="265"/>
+                <line x1="120" y1="265" x2="178" y2="305"/>
+                <line x1="120" y1="265" x2="64" y2="228"/>
+                <line x1="120" y1="265" x2="56" y2="265"/>
+                <line x1="120" y1="265" x2="66" y2="302"/>
+              </g>
+              <path class="plant-branch-path" d="M120 265 C155 265, 195 265, 236 265" stroke="#ff4d1c" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="120" cy="265" r="7" fill="#ff4d1c" stroke="#fff" stroke-width="2"/>
+              <circle cx="236" cy="265" r="4" fill="#ff4d1c"/>
+
+              <!-- Top: Fruiting Canopy (Fruits & Vegetables) + Branch Left to Vishakan Biotech -->
+              <path class="plant-branch-path" d="M120 92 C86 88, 44 82, 4 78" stroke="#6ee7b7" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Canopy Leaves -->
+              <path d="M120 55 C142 28, 174 30, 184 48 C166 66, 138 68, 120 55 Z" fill="#10b981"/>
+              <path d="M120 62 C95 34, 62 36, 52 54 C70 72, 98 74, 120 62 Z" fill="#34d399"/>
+              <path d="M120 98 C144 82, 168 88, 174 102 C156 114, 134 112, 120 98 Z" fill="#059669"/>
+              <!-- Fruits & Vegetables on the Canopy (Tomato, Mango, Bell Pepper) -->
+              <!-- Red Tomato -->
+              <circle cx="92" cy="78" r="11" fill="#ef4444"/>
+              <path d="M88 67 L92 71 L96 67" stroke="#34d399" stroke-width="2" fill="none"/>
+              <!-- Golden Mango -->
+              <ellipse cx="148" cy="76" rx="10" ry="13" transform="rotate(-18 148 76)" fill="#f59e0b"/>
+              <!-- Green/Orange Pepper -->
+              <rect x="110" y="96" width="16" height="19" rx="7" fill="#22c55e"/>
+              <circle cx="4" cy="78" r="4" fill="#6ee7b7"/>
+            </svg>
+          </div>
+
+          <!-- Stage 2 (Middle Rays): ARA Green Energy -> Solar / Carbon Rays -->
+          <article class="plant-card is-rays plant-node-right plant-node-2" tabindex="0">
+            <div class="plant-card-top">
+              <span class="plant-stage-tag">Carbon &amp; Solar Rays</span>
+              <span class="track-date">Oct 2025 – Mar 2026</span>
+            </div>
+            <h3>Sales &amp; Business Development</h3>
+            <div class="track-org">ARA Green Energy • Tamil Nadu</div>
+            <p class="track-desc">I-REC &amp; GHG verification</p>
+            <div class="hover-elaborate">End-to-end ~200 MW I-REC registration, 100 kW solar onboarding, and GHG Protocol Scope 2 &amp; SBTi audit dossiers.</div>
+          </article>
+
+          <!-- Stage 3 (Base Sprout): Akshayakalpa Organic -> Sprouting Stem & Roots -->
+          <article class="plant-card plant-node-left plant-node-3" tabindex="0">
+            <div class="plant-card-top">
+              <span class="plant-stage-tag">Sprout &amp; Organic Roots</span>
+              <span class="track-date">Oct 2024 – Sep 2025</span>
+            </div>
+            <h3>Retail Sales &amp; Brand Executive</h3>
+            <div class="track-org">Akshayakalpa Organic • Chennai</div>
+            <p class="track-desc">Retail &amp; sustainability audits</p>
+            <div class="hover-elaborate">Zero-chemical supply chain compliance audits across retail outlets and sustainability outreach across 12 institutions.</div>
+          </article>
+        </div>
+
+        <div class="intern-row" style="margin-top:2.5rem">
+          <article class="intern-card">
+            <span class="mono-kicker">Internship • 2 months</span>
+            <h4>Pavithran Aseptic Fruit Products Pvt Ltd</h4>
+            <div class="track-org">Paiyur Group • Krishnagiri</div>
+            <p>Aseptic fruit processing</p>
+          </article>
+          <article class="intern-card">
+            <span class="mono-kicker">Internship</span>
+            <h4>Tropica Seeds Pvt Ltd</h4>
+            <div class="track-org">R&amp;D Division</div>
+            <p>R&amp;D field operations</p>
+          </article>
         </div>
       </div>
     </section>
@@ -1885,6 +2044,24 @@
         requestAnimationFrame(renderSeed);
       };
       renderSeed();
+    }
+
+    // Animate Living Plant Career Tree when scrolled into view
+    const plantTree = document.getElementById('plant-tree');
+    if (plantTree) {
+      if ('IntersectionObserver' in window) {
+        const pio = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              plantTree.classList.add('is-grown');
+              pio.unobserve(plantTree);
+            }
+          });
+        }, { threshold: 0.12 });
+        pio.observe(plantTree);
+      } else {
+        plantTree.classList.add('is-grown');
+      }
     }
 
     // Copy email
