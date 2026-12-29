@@ -357,6 +357,74 @@
     to { transform: translateX(-50%); }
   }
 
+  /* 3D Image Rollup Showcase (from video reference) */
+  .rollup-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.35rem;
+    perspective: 1200px;
+  }
+  .rollup-card {
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: 1rem;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    transform-origin: center bottom;
+    opacity: 0;
+    transform: rotateX(34deg) translateY(54px) scale(0.9);
+    transition:
+      opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.25s ease,
+      box-shadow 0.25s ease;
+    box-shadow: 0 22px 45px -20px rgba(0, 0, 0, 0.85);
+    will-change: transform, opacity;
+  }
+  .rollup-card:nth-child(2) { transition-delay: 0.1s; }
+  .rollup-card:nth-child(3) { transition-delay: 0.2s; }
+  .rollup-card.is-rolled {
+    opacity: 1;
+    transform: rotateX(0deg) translateY(0) scale(1);
+  }
+  .rollup-card:hover {
+    border-color: var(--acc);
+    box-shadow: 0 28px 60px -18px rgba(255, 77, 28, 0.22);
+  }
+  .rollup-media {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #060608;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  .rollup-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .rollup-card:hover .rollup-media img {
+    transform: scale(1.08);
+  }
+  .rollup-body {
+    padding: 1.25rem 1.4rem 1.45rem;
+    transform: translateZ(18px);
+  }
+  .rollup-body h3 {
+    margin: 0.25rem 0 0.35rem;
+    font-family: var(--display);
+    font-size: 1.65rem;
+    letter-spacing: 0.03em;
+    line-height: 1;
+  }
+  .rollup-body p {
+    margin: 0;
+    color: var(--mute);
+    font-size: 0.9rem;
+  }
+
   /* Sections */
   section {
     padding: clamp(3rem, 5.5vw, 4.75rem) 0;
@@ -729,7 +797,7 @@
   [hidden] { display: none !important; }
 
   @media (max-width: 960px) {
-    .hero-grid, .work-grid, .track-split, .grid-2, .grid-3, .intern-row, .connect-grid {
+    .hero-grid, .rollup-grid, .work-grid, .track-split, .grid-2, .grid-3, .intern-row, .connect-grid {
       grid-template-columns: 1fr;
     }
   }
@@ -819,6 +887,52 @@
         <span class="ticker-item">Python &amp; SQL</span>
       </div>
     </div>
+
+    <!-- 3D Visual Rollup Showcase -->
+    <section id="showcase">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="mono-kicker">Visual Showcase</span>
+            <h2 class="display">Field, Climate &amp; <span class="acc">Hardware.</span></h2>
+          </div>
+        </div>
+        <div class="rollup-grid">
+          <article class="rollup-card">
+            <div class="rollup-media">
+              <img src="assets/hero-agritech.jpg" alt="Precision agriculture and solar field operations">
+            </div>
+            <div class="rollup-body">
+              <span class="mono-kicker">01 // The Field</span>
+              <h3>Precision Agri-Ops</h3>
+              <p>Plant biologicals &amp; 6-district territory execution across TN &amp; Kerala.</p>
+            </div>
+          </article>
+
+          <article class="rollup-card">
+            <div class="rollup-media">
+              <img src="assets/art-sustainability.jpg" alt="3D solar and sustainability art">
+            </div>
+            <div class="rollup-body">
+              <span class="mono-kicker">02 // The Climate</span>
+              <h3>~200 MW I-REC &amp; GHG</h3>
+              <p>Renewable energy verification, Scope 2 &amp; 3 accounting, and SBTi compliance.</p>
+            </div>
+          </article>
+
+          <article class="rollup-card">
+            <div class="rollup-media">
+              <img src="assets/art-hardware.jpg" alt="3D computer and system hardware processor art">
+            </div>
+            <div class="rollup-body">
+              <span class="mono-kicker">03 // The Hardware</span>
+              <h3>Tech &amp; System Hardware</h3>
+              <p>Power BI, Python, Make.com automation, and computer hardware exploration.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
     <!-- 01 / 02 / 03 Selected Work with 3D Art Thumbnails -->
     <section id="work">
@@ -1276,6 +1390,35 @@
         const active = item.classList.toggle('is-active');
         if (active) startTyping();
         else stopTyping();
+      });
+    });
+
+    // 3D Image Rollup on scroll + interactive 3D mouse tilt
+    const rollupCards = document.querySelectorAll('.rollup-card');
+    if ('IntersectionObserver' in window) {
+      const rio = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-rolled');
+            rio.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      rollupCards.forEach(card => rio.observe(card));
+    } else {
+      rollupCards.forEach(card => card.classList.add('is-rolled'));
+    }
+
+    rollupCards.forEach(card => {
+      card.addEventListener('mousemove', e => {
+        if (!card.classList.contains('is-rolled')) return;
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(1200px) rotateX(${(-y * 10).toFixed(2)}deg) rotateY(${(x * 12).toFixed(2)}deg) translateY(-4px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
       });
     });
 
