@@ -522,10 +522,14 @@
     padding-left: 0.65rem;
   }
   .track-row:hover .hover-elaborate,
-  .track-row:focus-within .hover-elaborate {
-    max-height: 5.5rem;
+  .track-row:focus-within .hover-elaborate,
+  .track-row.is-active .hover-elaborate,
+  #skills .bento-card:hover .hover-elaborate,
+  #skills .bento-card:focus-within .hover-elaborate,
+  #skills .bento-card.is-active .hover-elaborate {
+    max-height: 6rem;
     opacity: 1;
-    margin-top: 0.55rem;
+    margin-top: 0.75rem;
   }
 
   /* Scroll-triggered typing text */
@@ -1146,32 +1150,32 @@
 
           <div>
             <div class="track-list">
-              <article class="track-row current" tabindex="0">
+              <article class="track-row current" tabindex="0" data-detail="Leading an 8-member field team across 6 districts in TN &amp; Kerala with Power BI &amp; Excel KPI dashboards.">
                 <div>
                   <h3>Agri Sales Manager</h3>
                   <div class="track-org">Vishakan Biotech Pvt Ltd • Coimbatore</div>
                   <p class="track-desc">Field ops &amp; KPIs</p>
-                  <div class="hover-elaborate">Leading an 8-member field team across 6 districts in TN &amp; Kerala with Power BI &amp; Excel KPI dashboards.</div>
+                  <div class="hover-elaborate"><div class="cert-typed"></div></div>
                 </div>
                 <span class="track-date">July 2026 – Present</span>
               </article>
 
-              <article class="track-row" tabindex="0">
+              <article class="track-row" tabindex="0" data-detail="End-to-end ~200 MW I-REC registration, 100 kW solar onboarding, and GHG Protocol Scope 2 &amp; SBTi audit dossiers.">
                 <div>
                   <h3>Sales &amp; Business Development</h3>
                   <div class="track-org">ARA Green Energy • Tamil Nadu</div>
                   <p class="track-desc">I-REC &amp; GHG verification</p>
-                  <div class="hover-elaborate">End-to-end ~200 MW I-REC registration, 100 kW solar onboarding, and GHG Protocol Scope 2 &amp; SBTi audit dossiers.</div>
+                  <div class="hover-elaborate"><div class="cert-typed"></div></div>
                 </div>
                 <span class="track-date">Oct 2025 – Mar 2026</span>
               </article>
 
-              <article class="track-row" tabindex="0">
+              <article class="track-row" tabindex="0" data-detail="Zero-chemical supply chain compliance audits across retail outlets and sustainability outreach across 12 institutions.">
                 <div>
                   <h3>Retail Sales &amp; Brand Executive</h3>
                   <div class="track-org">Akshayakalpa Organic • Chennai</div>
                   <p class="track-desc">Retail &amp; sustainability audits</p>
-                  <div class="hover-elaborate">Zero-chemical supply chain compliance audits across retail outlets and sustainability outreach across 12 institutions.</div>
+                  <div class="hover-elaborate"><div class="cert-typed"></div></div>
                 </div>
                 <span class="track-date">Oct 2024 – Sep 2025</span>
               </article>
@@ -1214,7 +1218,7 @@
         </div>
 
         <div class="grid-2">
-          <article class="bento-card" data-d="tech">
+          <article class="bento-card" data-d="tech" tabindex="0" data-detail="Power BI KPI dashboards, Advanced Excel Pivot/VLOOKUP models, and Make.com workflows.">
             <div class="card-head-art">
               <div>
                 <span class="mono-kicker">Analytics</span>
@@ -1233,9 +1237,10 @@
               <span class="tag">Advanced Excel (Pivot, VLOOKUP)</span>
               <span class="tag">Make.com automation</span>
             </div>
+            <div class="hover-elaborate"><div class="cert-typed"></div></div>
           </article>
 
-          <article class="bento-card" data-d="green">
+          <article class="bento-card" data-d="green" tabindex="0" data-detail="~200 MW I-REC lifecycle verification, GHG Protocol Scope 2 &amp; 3, SBTi, and BRSR/GRI/ESRS.">
             <div class="card-head-art">
               <div>
                 <span class="mono-kicker">Sustainability</span>
@@ -1251,9 +1256,10 @@
               <span class="tag">I-REC verification (~200 MW)</span>
               <span class="tag">BRSR, GRI &amp; ESRS awareness</span>
             </div>
+            <div class="hover-elaborate"><div class="cert-typed"></div></div>
           </article>
 
-          <article class="bento-card" data-d="ops">
+          <article class="bento-card" data-d="ops" tabindex="0" data-detail="8-member field team leadership, 6-district KPI governance, demand forecasting &amp; market analysis.">
             <div class="card-head-art">
               <div>
                 <span class="mono-kicker">Operations &amp; Agri</span>
@@ -1273,9 +1279,10 @@
               <span class="tag">Multi-district KPI governance</span>
               <span class="tag">Stakeholder reporting</span>
             </div>
+            <div class="hover-elaborate"><div class="cert-typed"></div></div>
           </article>
 
-          <article class="bento-card" data-d="digital">
+          <article class="bento-card" data-d="digital" tabindex="0" data-detail="ISO 19011 &amp; 17065 audits, Rainforest Alliance &amp; NPOP compliance, SEO &amp; Play Store listing.">
             <div class="card-head-art">
               <div>
                 <span class="mono-kicker">Auditing &amp; Digital</span>
@@ -1294,6 +1301,7 @@
               <span class="tag">SEO optimisation</span>
               <span class="tag">Play Store listing</span>
             </div>
+            <div class="hover-elaborate"><div class="cert-typed"></div></div>
           </article>
         </div>
       </div>
@@ -1480,8 +1488,8 @@
       };
     });
 
-    // Individual Certificate hover-elaboration + typing animation (starts ONLY on hover/focus)
-    const certItems = document.querySelectorAll('.cert-item');
+    // Hover-elaboration + typing animation for Certificates, Experience rows, and Core Skills cards
+    const certItems = document.querySelectorAll('.cert-item, .track-row[data-detail], #skills .bento-card[data-detail]');
     certItems.forEach(item => {
       const out = item.querySelector('.cert-typed');
       const fullText = item.dataset.detail || '';
