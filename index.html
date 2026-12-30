@@ -13,14 +13,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-  }
-}
-</script>
 <style>
   :root {
     --bg: #070709;
@@ -244,75 +236,9 @@
     position: relative;
     z-index: 1;
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr) minmax(0, 0.9fr);
-    gap: clamp(1.5rem, 3vw, 2.5rem);
-    align-items: center;
-  }
-  .seed-stage {
-    position: relative;
-    height: 19rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-  }
-  #seed-canvas {
-    width: 100%;
-    height: 100%;
-    display: block;
-    cursor: pointer;
-  }
-  .seed-caption {
-    position: absolute;
-    bottom: 0.25rem;
-    font-family: var(--mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--green);
-    background: rgba(7, 7, 9, 0.75);
-    border: 1px solid rgba(52, 211, 153, 0.3);
-    padding: 0.22rem 0.65rem;
-    border-radius: 99px;
-    pointer-events: none;
-  }
-
-  /* Central Glowing Backbone Spine (portifolio4 structure) */
-  main {
-    position: relative;
-  }
-  .backbone-rail {
-    position: absolute;
-    top: 23rem;
-    bottom: 2rem;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 2px;
-    background: linear-gradient(to bottom, rgba(52, 211, 153, 0.2), rgba(255, 77, 28, 0.12));
-    z-index: 0;
-    pointer-events: none;
-  }
-  .backbone-fill {
-    width: 100%;
-    height: 0%;
-    background: linear-gradient(to bottom, #34d399, #ff4d1c);
-    box-shadow: 0 0 18px rgba(52, 211, 153, 0.65), 0 0 32px rgba(255, 77, 28, 0.35);
-    position: relative;
-  }
-  .backbone-pulse {
-    position: absolute;
-    bottom: -5px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: #fff;
-    box-shadow: 0 0 12px 4px #34d399, 0 0 24px 8px rgba(255, 77, 28, 0.55);
-  }
-  section {
-    position: relative;
-    z-index: 1;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: end;
   }
   .manifesto-card {
     background: var(--acc);
@@ -686,100 +612,6 @@
     font-size: 0.92rem;
   }
 
-  /* Living Plant Career Tree (Seed -> Sprout -> Energy Rays -> Fruits & Vegetables) */
-  .plant-tree {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 15rem minmax(0, 1fr);
-    grid-template-rows: auto auto auto;
-    gap: 1.75rem 1.25rem;
-    align-items: center;
-    margin-top: 2rem;
-  }
-  .plant-stem-col {
-    grid-column: 2;
-    grid-row: 1 / span 3;
-    height: 100%;
-    min-height: 33rem;
-    display: flex;
-    align-items: stretch;
-    justify-content: center;
-    position: relative;
-  }
-  .plant-stem-col svg {
-    width: 100%;
-    height: 100%;
-    max-width: 15rem;
-    overflow: visible;
-  }
-  .plant-branch-path {
-    stroke-dasharray: 900;
-    stroke-dashoffset: 900;
-    transition: stroke-dashoffset 1.3s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .plant-tree.is-grown .plant-branch-path {
-    stroke-dashoffset: 0;
-  }
-  .plant-ray {
-    animation: rayPulse 2.8s ease-in-out infinite alternate;
-    transform-origin: 120px 260px;
-  }
-  @keyframes rayPulse {
-    0% { opacity: 0.45; }
-    100% { opacity: 1; }
-  }
-  .plant-node-left { grid-column: 1; }
-  .plant-node-right { grid-column: 3; }
-  .plant-node-1 { grid-row: 1; }
-  .plant-node-2 { grid-row: 2; }
-  .plant-node-3 { grid-row: 3; }
-  .plant-card {
-    background: var(--surface);
-    backdrop-filter: blur(12px);
-    border: 1px solid var(--line-strong);
-    border-radius: 1rem;
-    padding: 1.35rem 1.5rem;
-    transition: border-color 0.25s, transform 0.25s;
-  }
-  .plant-card:hover {
-    border-color: var(--acc);
-    transform: translateY(-2px);
-  }
-  .plant-card.is-current {
-    border-color: rgba(52, 211, 153, 0.5);
-    box-shadow: 0 18px 40px -20px rgba(52, 211, 153, 0.25);
-  }
-  .plant-card.is-rays {
-    border-color: rgba(255, 77, 28, 0.45);
-    box-shadow: 0 18px 40px -20px rgba(255, 77, 28, 0.2);
-  }
-  .plant-card-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.75rem;
-    margin-bottom: 0.5rem;
-  }
-  .plant-stage-tag {
-    font-family: var(--mono);
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--green);
-  }
-  .plant-card.is-rays .plant-stage-tag { color: var(--acc); }
-  .plant-card h3 {
-    margin: 0;
-    font-size: 1.18rem;
-  }
-  .plant-card:hover .hover-elaborate,
-  .plant-card:focus-within .hover-elaborate {
-    max-height: 5.5rem;
-    opacity: 1;
-    margin-top: 0.55rem;
-  }
-
   /* Track Record / Experience Split */
   .track-split {
     display: grid;
@@ -1077,11 +909,9 @@
   [hidden] { display: none !important; }
 
   @media (max-width: 960px) {
-    .hero-grid, .rollup-grid, .work-grid, .track-split, .plant-tree, .grid-2, .grid-3, .intern-row, .connect-grid {
+    .hero-grid, .rollup-grid, .work-grid, .track-split, .grid-2, .grid-3, .intern-row, .connect-grid {
       grid-template-columns: 1fr;
     }
-    .plant-stem-col { display: none; }
-    .plant-node-left, .plant-node-right { grid-column: 1; grid-row: auto; }
   }
   @media (max-width: 640px) {
     .pill-nav a.nav-link { display: none; }
@@ -1108,13 +938,6 @@
   </div>
 
   <main>
-    <!-- Central Glowing Backbone Spine -->
-    <div class="backbone-rail" aria-hidden="true">
-      <div class="backbone-fill" id="backbone-fill">
-        <div class="backbone-pulse"></div>
-      </div>
-    </div>
-
     <!-- Hero -->
     <div class="container hero">
       <canvas id="hero-canvas" aria-hidden="true"></canvas>
@@ -1132,12 +955,6 @@
             <a class="btn-acc" href="#work">Selected work</a>
             <a class="btn-dark" href="#contact">Let’s connect</a>
           </div>
-        </div>
-
-        <!-- Center 3D Seed -> Plant Emergence -->
-        <div class="seed-stage">
-          <canvas id="seed-canvas" aria-label="Interactive 3D seed to plant emergence animation"></canvas>
-          <span class="seed-caption" id="seed-caption">Seed • Scroll to emerge</span>
         </div>
 
         <div class="hero-metrics">
@@ -1316,90 +1133,65 @@
       </div>
     </section>
 
-    <!-- Living Plant Career Tree / Experience + Internships -->
+    <!-- Track Record / Experience + Internships -->
     <section id="experience">
       <div class="container">
-        <div class="sec-head">
+        <div class="track-split">
+          <div class="track-statement">
+            <span class="mono-kicker">Track Record</span>
+            <h2 class="display">Built Fast.<br>Verified <span class="acc">Real.</span></h2>
+            <span class="big-num">2+ YRS.</span>
+            <p class="scroll-type" data-type="// Move cursor over any role to view full scope"></p>
+          </div>
+
           <div>
-            <span class="mono-kicker">Living Plant Backbone • Track Record</span>
-            <h2 class="display">From Seed To <span class="acc">Harvest.</span></h2>
-            <p class="scroll-type" data-type="// Sprouting at Akshayakalpa -> radiating carbon rays at ARA Green Energy -> fruiting at Vishakan Biotech"></p>
+            <div class="track-list">
+              <article class="track-row current" tabindex="0">
+                <div>
+                  <h3>Agri Sales Manager</h3>
+                  <div class="track-org">Vishakan Biotech Pvt Ltd • Coimbatore</div>
+                  <p class="track-desc">Field ops &amp; KPIs</p>
+                  <div class="hover-elaborate">Leading an 8-member field team across 6 districts in TN &amp; Kerala with Power BI &amp; Excel KPI dashboards.</div>
+                </div>
+                <span class="track-date">July 2026 – Present</span>
+              </article>
+
+              <article class="track-row" tabindex="0">
+                <div>
+                  <h3>Sales &amp; Business Development</h3>
+                  <div class="track-org">ARA Green Energy • Tamil Nadu</div>
+                  <p class="track-desc">I-REC &amp; GHG verification</p>
+                  <div class="hover-elaborate">End-to-end ~200 MW I-REC registration, 100 kW solar onboarding, and GHG Protocol Scope 2 &amp; SBTi audit dossiers.</div>
+                </div>
+                <span class="track-date">Oct 2025 – Mar 2026</span>
+              </article>
+
+              <article class="track-row" tabindex="0">
+                <div>
+                  <h3>Retail Sales &amp; Brand Executive</h3>
+                  <div class="track-org">Akshayakalpa Organic • Chennai</div>
+                  <p class="track-desc">Retail &amp; sustainability audits</p>
+                  <div class="hover-elaborate">Zero-chemical supply chain compliance audits across retail outlets and sustainability outreach across 12 institutions.</div>
+                </div>
+                <span class="track-date">Oct 2024 – Sep 2025</span>
+              </article>
+            </div>
+
+            <div class="intern-row">
+              <article class="intern-card">
+                <span class="mono-kicker">Internship • 2 months</span>
+                <h4>Pavithran Aseptic Fruit Products Pvt Ltd</h4>
+                <div class="track-org">Paiyur Group • Krishnagiri</div>
+                <p>Aseptic fruit processing</p>
+              </article>
+              <article class="intern-card">
+                <span class="mono-kicker">Internship</span>
+                <h4>Tropica Seeds Pvt Ltd</h4>
+                <div class="track-org">R&amp;D Division</div>
+                <p>R&amp;D field operations</p>
+              </article>
+            </div>
           </div>
-          <span class="big-num" style="font-family:var(--display);font-size:clamp(3rem,5vw,4.5rem);line-height:0.9;color:var(--acc)">2+ YRS.</span>
-        </div>
-
-        <div class="plant-tree" id="plant-tree">
-          <!-- Stage 1 (Top Canopy): Vishakan Biotech -> Fruits & Vegetables -->
-          <article class="plant-card is-current plant-node-left plant-node-1" tabindex="0">
-            <div class="plant-card-top">
-              <span class="plant-stage-tag">Fruits &amp; Harvest Canopy</span>
-              <span class="track-date" style="background:rgba(52,211,153,0.14);color:var(--green);border-color:rgba(52,211,153,0.4)">July 2026 – Present</span>
-            </div>
-            <h3>Agri Sales Manager</h3>
-            <div class="track-org">Vishakan Biotech Pvt Ltd • Coimbatore</div>
-            <p class="track-desc">Field ops &amp; KPIs</p>
-            <div class="hover-elaborate">Leading an 8-member field team across 6 districts in TN &amp; Kerala with Power BI &amp; Excel KPI dashboards for plant biologicals &amp; crop yield.</div>
-          </article>
-
-          <!-- Center Living 3D WebGL Plant Spine -->
-          <div class="plant-stem-col" aria-hidden="true">
-            <canvas id="plant-3d-canvas" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;border-radius:1rem;"></canvas>
-            <svg viewBox="0 0 240 540" fill="none" style="position:relative;z-index:1;pointer-events:none;">
-              <!-- Top Canopy Connector -> Vishakan Biotech -->
-              <path class="plant-branch-path" d="M120 82 C86 80, 44 78, 4 78" stroke="#6ee7b7" stroke-width="2.5" stroke-linecap="round"/>
-              <circle cx="120" cy="82" r="5" fill="#6ee7b7"/>
-              <circle cx="4" cy="78" r="4" fill="#6ee7b7"/>
-
-              <!-- Middle Rays Connector -> ARA Green Energy -->
-              <path class="plant-branch-path" d="M120 265 C155 265, 195 265, 236 265" stroke="#ff4d1c" stroke-width="2.5" stroke-linecap="round"/>
-              <circle cx="120" cy="265" r="6" fill="#ff4d1c" stroke="#fff" stroke-width="1.5"/>
-              <circle cx="236" cy="265" r="4" fill="#ff4d1c"/>
-
-              <!-- Base Sprout Connector -> Akshayakalpa Organic -->
-              <path class="plant-branch-path" d="M120 455 C92 455, 45 450, 4 445" stroke="#34d399" stroke-width="2.5" stroke-linecap="round"/>
-              <circle cx="120" cy="455" r="5" fill="#34d399"/>
-              <circle cx="4" cy="445" r="4" fill="#34d399"/>
-            </svg>
-          </div>
-
-          <!-- Stage 2 (Middle Rays): ARA Green Energy -> Solar / Carbon Rays -->
-          <article class="plant-card is-rays plant-node-right plant-node-2" tabindex="0">
-            <div class="plant-card-top">
-              <span class="plant-stage-tag">Carbon &amp; Solar Rays</span>
-              <span class="track-date">Oct 2025 – Mar 2026</span>
-            </div>
-            <h3>Sales &amp; Business Development</h3>
-            <div class="track-org">ARA Green Energy • Tamil Nadu</div>
-            <p class="track-desc">I-REC &amp; GHG verification</p>
-            <div class="hover-elaborate">End-to-end ~200 MW I-REC registration, 100 kW solar onboarding, and GHG Protocol Scope 2 &amp; SBTi audit dossiers.</div>
-          </article>
-
-          <!-- Stage 3 (Base Sprout): Akshayakalpa Organic -> Sprouting Stem & Roots -->
-          <article class="plant-card plant-node-left plant-node-3" tabindex="0">
-            <div class="plant-card-top">
-              <span class="plant-stage-tag">Sprout &amp; Organic Roots</span>
-              <span class="track-date">Oct 2024 – Sep 2025</span>
-            </div>
-            <h3>Retail Sales &amp; Brand Executive</h3>
-            <div class="track-org">Akshayakalpa Organic • Chennai</div>
-            <p class="track-desc">Retail &amp; sustainability audits</p>
-            <div class="hover-elaborate">Zero-chemical supply chain compliance audits across retail outlets and sustainability outreach across 12 institutions.</div>
-          </article>
-        </div>
-
-        <div class="intern-row" style="margin-top:2.5rem">
-          <article class="intern-card">
-            <span class="mono-kicker">Internship • 2 months</span>
-            <h4>Pavithran Aseptic Fruit Products Pvt Ltd</h4>
-            <div class="track-org">Paiyur Group • Krishnagiri</div>
-            <p>Aseptic fruit processing</p>
-          </article>
-          <article class="intern-card">
-            <span class="mono-kicker">Internship</span>
-            <h4>Tropica Seeds Pvt Ltd</h4>
-            <div class="track-org">R&amp;D Division</div>
-            <p>R&amp;D field operations</p>
-          </article>
         </div>
       </div>
     </section>
@@ -1851,189 +1643,6 @@
       draw();
     }
 
-    // Central 3D Seed -> Plant Emergence + Glowing Backbone Spine
-    const seedCanvas = document.getElementById('seed-canvas');
-    const seedCaption = document.getElementById('seed-caption');
-    const backboneFill = document.getElementById('backbone-fill');
-    if (seedCanvas && seedCanvas.getContext) {
-      const sctx = seedCanvas.getContext('2d');
-      let sw = 0, sh = 0;
-      let targetGrowth = 0.22;
-      let currentGrowth = 0.22;
-      let hoverBoost = 0;
-      let t = 0;
-
-      const spores = Array.from({ length: 48 }, (_, i) => ({
-        angle: (i / 48) * Math.PI * 2,
-        radius: 26 + Math.random() * 82,
-        speed: (0.004 + Math.random() * 0.008) * (i % 2 ? 1 : -1),
-        size: 1.1 + Math.random() * 2.1,
-        hue: i % 3 === 0 ? '#ff4d1c' : '#34d399',
-        yOff: (Math.random() - 0.5) * 90
-      }));
-
-      const resizeSeed = () => {
-        const rect = seedCanvas.parentElement.getBoundingClientRect();
-        sw = seedCanvas.width = Math.max(220, rect.width);
-        sh = seedCanvas.height = Math.max(220, rect.height);
-      };
-      window.addEventListener('resize', resizeSeed);
-      resizeSeed();
-
-      const updateScrollGrowth = () => {
-        const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        const pageProgress = Math.min(1, Math.max(0, window.scrollY / maxS));
-        if (backboneFill) {
-          backboneFill.style.height = `${(pageProgress * 100).toFixed(2)}%`;
-        }
-        const heroProgress = Math.min(1, Math.max(0, window.scrollY / 360));
-        targetGrowth = Math.min(1, 0.22 + heroProgress * 0.78 + hoverBoost);
-        if (seedCaption) {
-          if (targetGrowth > 0.78) seedCaption.textContent = 'Plant Emerged • Backbone Linked';
-          else if (targetGrowth > 0.42) seedCaption.textContent = 'Sprouting • Roots & Stem';
-          else seedCaption.textContent = 'Seed • Scroll to emerge';
-        }
-      };
-      window.addEventListener('scroll', updateScrollGrowth, { passive: true });
-      seedCanvas.addEventListener('mouseenter', () => { hoverBoost = 0.55; updateScrollGrowth(); });
-      seedCanvas.addEventListener('mouseleave', () => { hoverBoost = 0; updateScrollGrowth(); });
-      seedCanvas.addEventListener('click', () => { hoverBoost = hoverBoost > 0 ? 0 : 0.78; updateScrollGrowth(); });
-      updateScrollGrowth();
-
-      const drawLeaf = (cx, cy, len, angle, scale, color) => {
-        if (scale <= 0.02) return;
-        sctx.save();
-        sctx.translate(cx, cy);
-        sctx.rotate(angle);
-        sctx.scale(scale, scale);
-        sctx.beginPath();
-        sctx.moveTo(0, 0);
-        sctx.quadraticCurveTo(len * 0.48, -len * 0.38, len, 0);
-        sctx.quadraticCurveTo(len * 0.48, len * 0.38, 0, 0);
-        const g = sctx.createLinearGradient(0, 0, len, 0);
-        g.addColorStop(0, '#059669');
-        g.addColorStop(1, color);
-        sctx.fillStyle = g;
-        sctx.shadowColor = color;
-        sctx.shadowBlur = 14;
-        sctx.fill();
-        sctx.strokeStyle = 'rgba(255,255,255,0.35)';
-        sctx.lineWidth = 1;
-        sctx.beginPath();
-        sctx.moveTo(2, 0);
-        sctx.lineTo(len * 0.78, 0);
-        sctx.stroke();
-        sctx.restore();
-      };
-
-      const renderSeed = () => {
-        t += 0.022;
-        currentGrowth += (targetGrowth - currentGrowth) * 0.07;
-        sctx.clearRect(0, 0, sw, sh);
-
-        const cx = sw * 0.5;
-        const seedY = sh * 0.62;
-
-        // Shader-like radial bloom
-        const glow = sctx.createRadialGradient(cx, seedY - currentGrowth * 24, 6, cx, seedY, 125);
-        glow.addColorStop(0, 'rgba(52, 211, 153, 0.28)');
-        glow.addColorStop(0.5, 'rgba(255, 77, 28, 0.12)');
-        glow.addColorStop(1, 'rgba(7, 7, 9, 0)');
-        sctx.fillStyle = glow;
-        sctx.fillRect(0, 0, sw, sh);
-
-        // Orbiting 3D particles
-        spores.forEach(p => {
-          p.angle += p.speed;
-          const px = cx + Math.cos(p.angle) * p.radius;
-          const py = seedY + Math.sin(p.angle) * (p.radius * 0.36) + p.yOff * 0.35 - currentGrowth * 22;
-          const depth = 0.45 + 0.55 * ((Math.sin(p.angle) + 1) / 2);
-          sctx.fillStyle = p.hue;
-          sctx.globalAlpha = depth * 0.85;
-          sctx.beginPath();
-          sctx.arc(px, py, p.size * depth, 0, Math.PI * 2);
-          sctx.fill();
-        });
-        sctx.globalAlpha = 1;
-
-        // Roots descending into the central backbone
-        const rootLen = 58 * currentGrowth;
-        if (rootLen > 4) {
-          sctx.strokeStyle = 'rgba(255, 77, 28, 0.75)';
-          sctx.lineWidth = 2;
-          [-1, 0, 1].forEach(dir => {
-            sctx.beginPath();
-            sctx.moveTo(cx, seedY + 12);
-            sctx.quadraticCurveTo(cx + dir * 16 * currentGrowth, seedY + 14 + rootLen * 0.5, cx + dir * 24 * currentGrowth, seedY + 14 + rootLen);
-            sctx.stroke();
-          });
-        }
-
-        // Emerging stem
-        const stemH = 115 * currentGrowth;
-        const sway = Math.sin(t) * 4 * currentGrowth;
-        const topX = cx + sway;
-        const topY = seedY - stemH;
-        const stemGrad = sctx.createLinearGradient(cx, seedY, topX, topY);
-        stemGrad.addColorStop(0, '#ff4d1c');
-        stemGrad.addColorStop(0.5, '#34d399');
-        stemGrad.addColorStop(1, '#a7f3d0');
-        sctx.strokeStyle = stemGrad;
-        sctx.lineWidth = 3.2;
-        sctx.lineCap = 'round';
-        sctx.beginPath();
-        sctx.moveTo(cx, seedY);
-        sctx.quadraticCurveTo(cx - sway * 0.6, seedY - stemH * 0.5, topX, topY);
-        sctx.stroke();
-
-        // Unfurling leaves
-        const leaf1 = Math.max(0, (currentGrowth - 0.18) / 0.82);
-        const leaf2 = Math.max(0, (currentGrowth - 0.48) / 0.52);
-        drawLeaf(cx + sway * 0.55, seedY - stemH * 0.58, 42, -0.55 + Math.sin(t) * 0.05, leaf1, '#34d399');
-        drawLeaf(cx + sway * 0.55, seedY - stemH * 0.58, 42, Math.PI + 0.55 - Math.sin(t) * 0.05, leaf1, '#34d399');
-        drawLeaf(topX, topY + 6, 36, -0.75, leaf2, '#6ee7b7');
-        drawLeaf(topX, topY + 6, 36, Math.PI + 0.75, leaf2, '#6ee7b7');
-
-        // Central 3D Glowing Seed
-        sctx.save();
-        sctx.translate(cx, seedY);
-        const split = currentGrowth * 0.22;
-        sctx.fillStyle = '#ff4d1c';
-        sctx.shadowColor = '#ff4d1c';
-        sctx.shadowBlur = 16;
-        sctx.beginPath();
-        sctx.ellipse(-split * 12, 0, 12, 17, -0.2 - split, 0, Math.PI * 2);
-        sctx.fill();
-        sctx.fillStyle = '#34d399';
-        sctx.shadowColor = '#34d399';
-        sctx.beginPath();
-        sctx.ellipse(split * 12, 0, 11, 16, 0.2 + split, 0, Math.PI * 2);
-        sctx.fill();
-        sctx.restore();
-
-        requestAnimationFrame(renderSeed);
-      };
-      renderSeed();
-    }
-
-    // Animate Living Plant Career Tree when scrolled into view
-    const plantTree = document.getElementById('plant-tree');
-    if (plantTree) {
-      if ('IntersectionObserver' in window) {
-        const pio = new IntersectionObserver(entries => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              plantTree.classList.add('is-grown');
-              pio.unobserve(plantTree);
-            }
-          });
-        }, { threshold: 0.12 });
-        pio.observe(plantTree);
-      } else {
-        plantTree.classList.add('is-grown');
-      }
-    }
-
     // Copy email
     const copyBtn = document.getElementById('copy-email');
     copyBtn.onclick = async () => {
@@ -2045,373 +1654,6 @@
         copyBtn.textContent = 'vig51155@gmail.com';
       }
     };
-  </script>
-  <script type="module">
-    import * as THREE from 'three';
-    import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-    import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-    import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
-
-    const canvas3d = document.getElementById('plant-3d-canvas');
-    if (canvas3d) {
-      try {
-        const scene = new THREE.Scene();
-        const rect = canvas3d.parentElement.getBoundingClientRect();
-        const width = Math.max(220, rect.width || 240);
-        const height = Math.max(480, rect.height || 540);
-
-        const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 60);
-        camera.position.set(0, 1.2, 7.6);
-
-        const renderer = new THREE.WebGLRenderer({ canvas: canvas3d, alpha: true, antialias: true, powerPreference: 'high-performance' });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-        renderer.setSize(width, height, false);
-        renderer.shadowMap.enabled = true;
-        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-        renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.18;
-
-        // Procedural Textures
-        const createBarkTexture = () => {
-          const c = document.createElement('canvas');
-          c.width = 256; c.height = 256;
-          const x = c.getContext('2d');
-          x.fillStyle = '#0e523a';
-          x.fillRect(0, 0, 256, 256);
-          for (let i = 0; i < 160; i++) {
-            x.strokeStyle = i % 2 ? 'rgba(110, 231, 183, 0.22)' : 'rgba(5, 46, 30, 0.55)';
-            x.lineWidth = 1 + Math.random() * 2.5;
-            x.beginPath();
-            const sx = Math.random() * 256;
-            x.moveTo(sx, 0);
-            x.bezierCurveTo(sx + (Math.random() - 0.5) * 20, 85, sx + (Math.random() - 0.5) * 20, 170, sx, 256);
-            x.stroke();
-          }
-          const tex = new THREE.CanvasTexture(c);
-          tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-          tex.repeat.set(2, 6);
-          return tex;
-        };
-
-        const createLeafTexture = () => {
-          const c = document.createElement('canvas');
-          c.width = 128; c.height = 128;
-          const x = c.getContext('2d');
-          const g = x.createLinearGradient(0, 0, 128, 128);
-          g.addColorStop(0, '#059669');
-          g.addColorStop(0.55, '#34d399');
-          g.addColorStop(1, '#a7f3d0');
-          x.fillStyle = g;
-          x.fillRect(0, 0, 128, 128);
-          x.strokeStyle = 'rgba(255,255,255,0.35)';
-          x.lineWidth = 2;
-          x.beginPath();
-          x.moveTo(0, 64); x.lineTo(128, 64);
-          for (let i = 20; i < 110; i += 18) {
-            x.moveTo(i, 64); x.lineTo(i + 14, 34);
-            x.moveTo(i, 64); x.lineTo(i + 14, 94);
-          }
-          x.stroke();
-          return new THREE.CanvasTexture(c);
-        };
-
-        const createSoilTexture = () => {
-          const c = document.createElement('canvas');
-          c.width = 256; c.height = 256;
-          const x = c.getContext('2d');
-          x.fillStyle = '#09090d';
-          x.fillRect(0, 0, 256, 256);
-          for (let i = 0; i < 420; i++) {
-            x.fillStyle = i % 5 === 0 ? 'rgba(255, 77, 28, 0.25)' : 'rgba(52, 211, 153, 0.14)';
-            x.fillRect(Math.random() * 256, Math.random() * 256, 2, 2);
-          }
-          return new THREE.CanvasTexture(c);
-        };
-
-        const barkTex = createBarkTexture();
-        const leafTex = createLeafTexture();
-        const soilTex = createSoilTexture();
-
-        // Lights & Real-time Shadow Mapping
-        scene.add(new THREE.AmbientLight(0x9be7c4, 0.65));
-
-        const keyLight = new THREE.DirectionalLight(0xfff1e0, 2.4);
-        keyLight.position.set(3.2, 5.5, 4.2);
-        keyLight.castShadow = true;
-        keyLight.shadow.mapSize.set(1024, 1024);
-        keyLight.shadow.camera.near = 0.5;
-        keyLight.shadow.camera.far = 18;
-        keyLight.shadow.camera.left = -3.5;
-        keyLight.shadow.camera.right = 3.5;
-        keyLight.shadow.camera.top = 4.5;
-        keyLight.shadow.camera.bottom = -3.5;
-        keyLight.shadow.bias = -0.0005;
-        scene.add(keyLight);
-
-        const rayLight = new THREE.PointLight(0xff4d1c, 3.2, 6.5);
-        rayLight.position.set(0, 0.15, 0.6);
-        scene.add(rayLight);
-
-        const canopyLight = new THREE.PointLight(0x34d399, 2.5, 6);
-        canopyLight.position.set(0, 2.3, 1.2);
-        scene.add(canopyLight);
-
-        // Shadow-receiving Ground Disc
-        const ground = new THREE.Mesh(
-          new THREE.CircleGeometry(2.6, 40),
-          new THREE.MeshStandardMaterial({ map: soilTex, roughness: 0.92, metalness: 0.08 })
-        );
-        ground.rotation.x = -Math.PI / 2;
-        ground.position.y = -2.35;
-        ground.receiveShadow = true;
-        scene.add(ground);
-
-        const plantGroup = new THREE.Group();
-        scene.add(plantGroup);
-
-        // Curved Organic Stem (Procedural Bark Texture + Shadow Caster)
-        const stemCurve = new THREE.CatmullRomCurve3([
-          new THREE.Vector3(0, -2.2, 0),
-          new THREE.Vector3(-0.08, -1.1, 0.06),
-          new THREE.Vector3(0.06, 0.1, -0.04),
-          new THREE.Vector3(-0.05, 1.3, 0.05),
-          new THREE.Vector3(0, 2.35, 0)
-        ]);
-        const stemGeo = new THREE.TubeGeometry(stemCurve, 44, 0.085, 12, false);
-        const stemMat = new THREE.MeshStandardMaterial({
-          map: barkTex,
-          bumpMap: barkTex,
-          bumpScale: 0.04,
-          roughness: 0.55,
-          metalness: 0.1,
-          emissive: 0x064e3b,
-          emissiveIntensity: 0.35
-        });
-        const stemMesh = new THREE.Mesh(stemGeo, stemMat);
-        stemMesh.castShadow = true;
-        stemMesh.receiveShadow = true;
-        plantGroup.add(stemMesh);
-
-        // Emissive Split Seed at Base (Akshayakalpa Stage)
-        const seedMat = new THREE.MeshStandardMaterial({
-          color: 0xff4d1c,
-          emissive: 0xff4d1c,
-          emissiveIntensity: 1.45,
-          roughness: 0.35,
-          metalness: 0.25
-        });
-        const seedL = new THREE.Mesh(new THREE.SphereGeometry(0.18, 20, 16), seedMat);
-        seedL.scale.set(0.85, 1.35, 0.75);
-        seedL.position.set(-0.09, -2.1, 0);
-        seedL.rotation.z = 0.22;
-        seedL.castShadow = true;
-        const seedR = seedL.clone();
-        seedR.position.set(0.09, -2.1, 0);
-        seedR.rotation.z = -0.22;
-        plantGroup.add(seedL, seedR);
-
-        // GPU Instancing 1: 56 Instanced 3D Botanical Leaves
-        const leafCount = 56;
-        const leafGeo = new THREE.PlaneGeometry(0.42, 0.22, 4, 2);
-        const posAttr = leafGeo.attributes.position;
-        for (let i = 0; i < posAttr.count; i++) {
-          const px = posAttr.getX(i);
-          const py = posAttr.getY(i);
-          posAttr.setZ(i, Math.sin((px + 0.21) * Math.PI * 2.2) * 0.06 - Math.abs(py) * 0.25);
-        }
-        leafGeo.computeVertexNormals();
-        const leafMat = new THREE.MeshStandardMaterial({
-          map: leafTex,
-          side: THREE.DoubleSide,
-          roughness: 0.42,
-          metalness: 0.08,
-          emissive: 0x10b981,
-          emissiveIntensity: 0.28
-        });
-        const leafInst = new THREE.InstancedMesh(leafGeo, leafMat, leafCount);
-        leafInst.castShadow = true;
-        leafInst.receiveShadow = true;
-        const dummy = new THREE.Object3D();
-        const leafMeta = [];
-        for (let i = 0; i < leafCount; i++) {
-          const t = i / (leafCount - 1);
-          const pt = stemCurve.getPoint(0.14 + t * 0.84);
-          const angle = i * 2.39996; // Golden angle phyllotaxis
-          const radius = 0.14 + (t > 0.72 ? 0.35 : 0.18);
-          const scale = t > 0.72 ? 1.15 : 0.65 + t * 0.55;
-          leafMeta.push({ pt, angle, radius, scale, phase: i * 0.4 });
-          dummy.position.set(pt.x + Math.cos(angle) * radius * 0.5, pt.y, pt.z + Math.sin(angle) * radius * 0.5);
-          dummy.rotation.set(0.35, -angle, 0.25);
-          dummy.scale.setScalar(scale);
-          dummy.updateMatrix();
-          leafInst.setMatrixAt(i, dummy.matrix);
-        }
-        leafInst.instanceMatrix.needsUpdate = true;
-        plantGroup.add(leafInst);
-
-        // GPU Instancing 2: 24 Emissive Solar / Carbon Credit Ray Shards (ARA Green Energy Stage)
-        const rayCount = 24;
-        const rayGeo = new THREE.ConeGeometry(0.032, 0.85, 6);
-        const rayMat = new THREE.MeshStandardMaterial({
-          color: 0xff6b2b,
-          emissive: 0xff4d1c,
-          emissiveIntensity: 2.1,
-          roughness: 0.2,
-          metalness: 0.4
-        });
-        const rayInst = new THREE.InstancedMesh(rayGeo, rayMat, rayCount);
-        const rayMeta = [];
-        for (let i = 0; i < rayCount; i++) {
-          const theta = (i / rayCount) * Math.PI * 2;
-          const tilt = ((i % 3) - 1) * 0.42;
-          rayMeta.push({ theta, tilt });
-          dummy.position.set(Math.cos(theta) * 0.46, 0.12 + tilt * 0.35, Math.sin(theta) * 0.46);
-          dummy.rotation.set(0, -theta, -Math.PI / 2 + tilt);
-          dummy.scale.set(1, 0.75 + (i % 3) * 0.28, 1);
-          dummy.updateMatrix();
-          rayInst.setMatrixAt(i, dummy.matrix);
-        }
-        rayInst.instanceMatrix.needsUpdate = true;
-        plantGroup.add(rayInst);
-
-        // Emissive Fruits & Vegetables at Top Canopy (Vishakan Biotech Stage)
-        const tomato = new THREE.Mesh(
-          new THREE.SphereGeometry(0.2, 20, 16),
-          new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0x991b1b, emissiveIntensity: 0.7, roughness: 0.25 })
-        );
-        tomato.position.set(-0.36, 2.02, 0.22);
-        tomato.castShadow = true;
-
-        const mango = new THREE.Mesh(
-          new THREE.SphereGeometry(0.18, 20, 16),
-          new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xb45309, emissiveIntensity: 0.75, roughness: 0.3 })
-        );
-        mango.scale.set(0.85, 1.32, 0.85);
-        mango.rotation.z = -0.35;
-        mango.position.set(0.36, 2.08, 0.18);
-        mango.castShadow = true;
-
-        const pepper = new THREE.Mesh(
-          new THREE.CapsuleGeometry(0.12, 0.18, 8, 14),
-          new THREE.MeshStandardMaterial({ color: 0x22c55e, emissive: 0x15803d, emissiveIntensity: 0.65, roughness: 0.28 })
-        );
-        pepper.position.set(0.04, 1.82, 0.34);
-        pepper.castShadow = true;
-        plantGroup.add(tomato, mango, pepper);
-
-        // GPU Instancing 3: 120 Bioluminescent Spores / Data Motes
-        const sporeCount = 120;
-        const sporeGeo = new THREE.SphereGeometry(0.025, 8, 8);
-        const sporeMat = new THREE.MeshBasicMaterial({ color: 0x6ee7b7 });
-        const sporeInst = new THREE.InstancedMesh(sporeGeo, sporeMat, sporeCount);
-        const sporeMeta = Array.from({ length: sporeCount }, (_, i) => ({
-          a: Math.random() * Math.PI * 2,
-          r: 0.35 + Math.random() * 1.15,
-          y: -2.1 + Math.random() * 4.6,
-          s: (0.004 + Math.random() * 0.009) * (i % 2 ? 1 : -1)
-        }));
-        plantGroup.add(sporeInst);
-
-        // Depth-of-Field Post-Processing (BokehPass)
-        let composer = null;
-        let bokehPass = null;
-        try {
-          composer = new EffectComposer(renderer);
-          composer.addPass(new RenderPass(scene, camera));
-          bokehPass = new BokehPass(scene, camera, {
-            focus: 7.5,
-            aperture: 0.00018,
-            maxblur: 0.009
-          });
-          composer.addPass(bokehPass);
-        } catch {
-          composer = null;
-        }
-
-        // Scroll-driven Depth-of-Field + Camera Focus
-        const expSection = document.getElementById('experience');
-        let targetCamY = 0.2;
-        let targetFocus = 7.5;
-        const updateDofOnScroll = () => {
-          if (!expSection) return;
-          const r = expSection.getBoundingClientRect();
-          const prog = Math.min(1, Math.max(0, (window.innerHeight * 0.65 - r.top) / Math.max(1, r.height)));
-          targetCamY = -0.8 + prog * 1.8;
-          targetFocus = 7.1 + Math.sin(prog * Math.PI) * 1.1;
-          if (bokehPass) {
-            bokehPass.uniforms['aperture'].value = 0.00014 + Math.abs(Math.sin(prog * Math.PI)) * 0.00018;
-          }
-        };
-        window.addEventListener('scroll', updateDofOnScroll, { passive: true });
-        updateDofOnScroll();
-
-        window.addEventListener('resize', () => {
-          const r2 = canvas3d.parentElement.getBoundingClientRect();
-          const w2 = Math.max(220, r2.width || 240);
-          const h2 = Math.max(480, r2.height || 540);
-          camera.aspect = w2 / h2;
-          camera.updateProjectionMatrix();
-          renderer.setSize(w2, h2, false);
-          if (composer) composer.setSize(w2, h2);
-        });
-
-        let time = 0;
-        const animate3D = () => {
-          time += 0.016;
-          plantGroup.rotation.y = Math.sin(time * 0.45) * 0.28;
-          camera.position.y += (targetCamY - camera.position.y) * 0.06;
-          camera.lookAt(0, camera.position.y * 0.55, 0);
-
-          if (bokehPass) {
-            bokehPass.uniforms['focus'].value += (targetFocus - bokehPass.uniforms['focus'].value) * 0.08;
-          }
-
-          // Animate instanced leaves sway
-          for (let i = 0; i < leafCount; i++) {
-            const m = leafMeta[i];
-            const sway = Math.sin(time * 1.6 + m.phase) * 0.08;
-            dummy.position.set(m.pt.x + Math.cos(m.angle) * m.radius * 0.5, m.pt.y, m.pt.z + Math.sin(m.angle) * m.radius * 0.5);
-            dummy.rotation.set(0.35 + sway, -m.angle, 0.25 + sway * 0.5);
-            dummy.scale.setScalar(m.scale);
-            dummy.updateMatrix();
-            leafInst.setMatrixAt(i, dummy.matrix);
-          }
-          leafInst.instanceMatrix.needsUpdate = true;
-
-          // Animate instanced solar/carbon rays pulse
-          const pulse = 0.88 + Math.sin(time * 2.4) * 0.22;
-          for (let i = 0; i < rayCount; i++) {
-            const rm = rayMeta[i];
-            const ang = rm.theta + time * 0.25;
-            dummy.position.set(Math.cos(ang) * 0.46, 0.12 + rm.tilt * 0.35, Math.sin(ang) * 0.46);
-            dummy.rotation.set(0, -ang, -Math.PI / 2 + rm.tilt);
-            dummy.scale.set(1, pulse * (0.75 + (i % 3) * 0.25), 1);
-            dummy.updateMatrix();
-            rayInst.setMatrixAt(i, dummy.matrix);
-          }
-          rayInst.instanceMatrix.needsUpdate = true;
-
-          // Animate instanced spores
-          for (let i = 0; i < sporeCount; i++) {
-            const sm = sporeMeta[i];
-            sm.a += sm.s;
-            dummy.position.set(Math.cos(sm.a) * sm.r, sm.y + Math.sin(time + i) * 0.08, Math.sin(sm.a) * sm.r);
-            dummy.rotation.set(0, 0, 0);
-            dummy.scale.setScalar(1);
-            dummy.updateMatrix();
-            sporeInst.setMatrixAt(i, dummy.matrix);
-          }
-          sporeInst.instanceMatrix.needsUpdate = true;
-
-          if (composer) composer.render();
-          else renderer.render(scene, camera);
-          requestAnimationFrame(animate3D);
-        };
-        animate3D();
-      } catch (err) {
-        console.warn('WebGL 3D plant fallback active:', err);
-      }
-    }
   </script>
 </body>
 </html>
